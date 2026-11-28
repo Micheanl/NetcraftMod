@@ -3,7 +3,9 @@ package com.micheanl.netcraftmod.client.model.render;
 import com.micheanl.netcraftmod.client.model.asset.ModelAsset;
 import com.micheanl.netcraftmod.client.model.asset.Surface;
 import com.micheanl.netcraftmod.client.model.scene.Mesh;
+import com.micheanl.netcraftmod.client.model.scene.Playback;
 import com.micheanl.netcraftmod.client.model.scene.Pose;
+import com.micheanl.netcraftmod.client.model.scene.Scene;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
@@ -31,6 +33,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public final class Renderer implements AutoCloseable {
+    private static final Playback BIND = new Playback.Bind();
     private final Pose pose = new Pose();
     private final Partitions partitions = new Partitions();
     private final Uniforms uniforms = new Uniforms();
@@ -78,33 +81,60 @@ public final class Renderer implements AutoCloseable {
         var instance = placement.instance();
         var asset = placement.asset();
         var scene = asset.scene();
-        String clip = instance.animation() == null ? asset.animation() : instance.animation();
-        var globals = pose.sample(scene, clip == null ? null : scene.animations().get(clip),
-                instance.playback(), placement.seconds());
+        var globals = pose.sample(scene, asset.selectAnimation(instance.animation()),
+                instance.playback(), placement.seconds(), instance.transition());
         var delta = instance.position().subtract(state.cameraRenderState.pos);
         var view = new Matrix4f(state.cameraRenderState.viewRotationMatrix)
                 .translate((float) delta.x, (float) delta.y, (float) delta.z)
                 .rotateY((float) Math.toRadians(instance.yaw()))
                 .scale((float) (instance.scale() * asset.scale()));
         var lightDirection = state.cameraRenderState.viewRotationMatrix.transformDirection(new Vector3f(0.35F, 0.8F, 0.48F)).normalize();
+        var context = new DrawContext(placement.id(), device, encoder, active, placement.light(), lightDirection);
+        var assembly = placement.assembly();
+        var surfaces = assembly.surfaces() == null ? asset.surfaces() : assembly.surfaces();
+        if (assembly.parts().isEmpty()) {
+            prepareModel(context, null, scene, surfaces, view, globals, Set.of());
+            return;
+        }
+
+        var hidden = new HashSet<Integer>();
+        assembly.parts().values().forEach(part -> hidden.addAll(part.hidden()));
+        prepareModel(context, null, scene, surfaces, view, globals, hidden);
+        assembly.parts().forEach((slot, part) -> {
+            var model = part.asset();
+            if (part.rig() != null) {
+                prepareModel(context, slot, model.scene(), model.surfaces(), view, part.rig().pose(globals), Set.of());
+            } else {
+                var attachment = view.mul(globals[part.socket()], new Matrix4f()).scale((float) model.scale());
+                var bind = pose.sample(model.scene(), null, BIND, placement.seconds());
+                prepareModel(context, slot, model.scene(), model.surfaces(), attachment, bind, Set.of());
+            }
+        });
+    }
+
+    private void prepareModel(DrawContext context, String slot, Scene scene, List<Surface> surfaces, Matrix4f view,
+                              Matrix4f[] globals, Set<Integer> hidden) {
         for (int node = 0; node < scene.nodes().size(); node++) {
+            if (hidden.contains(node)) {
+                continue;
+            }
             for (int meshIndex : scene.nodes().get(node).meshes()) {
                 Mesh mesh = scene.meshes().get(meshIndex);
                 if (mesh.indices().length == 0) {
                     continue;
                 }
-                var material = asset.surfaces().get(mesh.material());
+                var material = surfaces.get(mesh.material());
                 var parts = batches.computeIfAbsent(mesh, partitions::split);
                 for (int part = 0; part < parts.size(); part++) {
                     var batch = parts.get(part);
-                    var key = new DrawKey(placement.id(), node, meshIndex, part);
-                    active.add(key);
-                    var gpu = geometry.computeIfAbsent(batch, source -> Geometry.upload(device, source));
-                    var buffer = palettes.computeIfAbsent(key, ignored -> uniforms.create(device));
-                    uniforms.upload(encoder, buffer, view, material, batch, node, globals, placement.light(), lightDirection);
+                    var key = new DrawKey(context.id(), slot, node, meshIndex, part);
+                    context.active().add(key);
+                    var gpu = geometry.computeIfAbsent(batch, source -> Geometry.upload(context.device(), source));
+                    var buffer = palettes.computeIfAbsent(key, ignored -> uniforms.create(context.device()));
+                    uniforms.upload(context.encoder(), buffer, view, material, batch, node, globals, context.light(), context.lightDirection());
                     var center = view.transformPosition(globals[node].transformPosition(gpu.center(), new Vector3f()));
-                    var draw = new Draw(gpu, buffer, textures.get(device, material.texture()),
-                            textures.get(device, material.opacityTexture()), material.doubleSided(), center.lengthSquared());
+                    var draw = new Draw(gpu, buffer, textures.get(context.device(), material.texture()),
+                            textures.get(context.device(), material.opacityTexture()), material.doubleSided(), center.lengthSquared());
                     (material.alphaMode() == Surface.AlphaMode.BLEND ? translucent : solid).add(draw);
                 }
             }
@@ -170,7 +200,11 @@ public final class Renderer implements AutoCloseable {
         assets = null;
     }
 
-    private record DrawKey(UUID id, int node, int mesh, int part) {
+    private record DrawContext(UUID id, GpuDevice device, CommandEncoder encoder, Set<DrawKey> active,
+                               float light, Vector3f lightDirection) {
+    }
+
+    private record DrawKey(UUID id, String slot, int node, int mesh, int part) {
     }
 
     private record Draw(Geometry geometry, GpuBuffer palette, GpuTextureView diffuse, GpuTextureView opacity,

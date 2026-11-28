@@ -10,6 +10,7 @@ import com.micheanl.netcraftmod.client.model.render.Instances;
 import com.micheanl.netcraftmod.client.model.render.Pipelines;
 import com.micheanl.netcraftmod.client.model.render.Placement;
 import com.micheanl.netcraftmod.client.model.render.Renderer;
+import com.micheanl.netcraftmod.client.player.Wardrobe;
 import java.util.Map;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
@@ -22,7 +23,8 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = Netcraft.MODID, dist = Dist.CLIENT)
 public final class Client {
     private static final Models MODELS = new Models();
-    private static final Instances INSTANCES = new Instances();
+    private static final Instances INSTANCES = new Instances(MODELS);
+    private static final Wardrobe WARDROBE = new Wardrobe(MODELS);
     private static final Renderer RENDERER = new Renderer();
 
     public Client(IEventBus modBus) {
@@ -34,7 +36,7 @@ public final class Client {
         bus.addListener(Cursor::tick);
         bus.addListener(Cursor::scroll);
         bus.addListener(new Reticle()::extract);
-        bus.addListener(new Placement(MODELS, INSTANCES)::extract);
+        bus.addListener(new Placement(MODELS, INSTANCES, WARDROBE::assembly)::extract);
         bus.addListener(RENDERER::prepare);
         bus.addListener(RENDERER::solid);
         bus.addListener(RENDERER::translucent);
@@ -50,12 +52,21 @@ public final class Client {
         return MODELS.assets();
     }
 
+    public static Wardrobe wardrobe() {
+        return WARDROBE;
+    }
+
     private static void registerModels(AddClientReloadListenersEvent event) {
-        event.addListener(Identifier.fromNamespaceAndPath(Netcraft.MODID, "x_models"), MODELS);
+        Identifier models = Identifier.fromNamespaceAndPath(Netcraft.MODID, "x_models");
+        Identifier wardrobe = Identifier.fromNamespaceAndPath(Netcraft.MODID, "player_wardrobe");
+        event.addListener(models, MODELS);
+        event.addListener(wardrobe, WARDROBE);
+        event.addDependency(models, wardrobe);
     }
 
     private static void loggedOut(ClientPlayerNetworkEvent.LoggingOut event) {
         INSTANCES.clear();
+        WARDROBE.clear();
         RENDERER.close();
     }
 }

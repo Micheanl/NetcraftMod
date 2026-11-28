@@ -8,12 +8,12 @@ import java.util.Map;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 
-final class TextureResolver {
+public final class TextureResolver {
     private final ResourceManager resources;
     private final ImageReader reader = new ImageReader();
     private final Map<Identifier, Image> images = new HashMap<>();
 
-    TextureResolver(ResourceManager resources) {
+    public TextureResolver(ResourceManager resources) {
         this.resources = resources;
     }
 
@@ -21,7 +21,10 @@ final class TextureResolver {
         if (reference == null || reference.isBlank()) {
             return Image.WHITE;
         }
-        Identifier id = explicit ? Identifier.parse(reference) : relative(model, reference);
+        return read(explicit ? Identifier.parse(reference) : relative(model, reference));
+    }
+
+    public Image read(Identifier id) throws IOException {
         Image cached = images.get(id);
         if (cached != null) {
             return cached;
