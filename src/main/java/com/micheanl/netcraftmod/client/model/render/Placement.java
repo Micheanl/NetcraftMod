@@ -24,7 +24,8 @@ public final class Placement {
     }
 
     public void extract(ExtractLevelRenderStateEvent event) {
-        double seconds = (event.getLevel().getGameTime() + event.getRenderState().cameraRenderState.cameraEntityPartialTicks) / 20.0;
+        var state = event.getRenderState();
+        double seconds = (state.gameTime + (double) state.worldPartialTicks) / 20.0;
         var available = models.assets();
         var visible = new ArrayList<Entry>();
         instances.snapshot(event.getLevel()).forEach((id, instance) -> {
@@ -37,7 +38,7 @@ public final class Placement {
                 visible.add(new Entry(id, instance, asset, seconds, light));
             }
         });
-        event.getRenderState().setRenderData(KEY, new Frame(available, List.copyOf(visible)));
+        state.setRenderData(KEY, new Frame(available, List.copyOf(visible)));
     }
 
     record Frame(Map<Identifier, ModelAsset> assets, List<Entry> placements) {

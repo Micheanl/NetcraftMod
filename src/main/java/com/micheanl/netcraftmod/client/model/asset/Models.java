@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.Identifier;
@@ -21,6 +22,7 @@ public final class Models extends SimplePreparableReloadListener<Map<Identifier,
     private static final FileToIdConverter SOURCES = new FileToIdConverter("models/x", ".x");
     private final DirectXImporter importer = new DirectXImporter();
     private final MaterialResolver materialResolver = new MaterialResolver();
+    private final Clips clips = new Clips();
     private volatile Map<Identifier, ModelAsset> assets = Map.of();
 
     public Map<Identifier, ModelAsset> assets() {
@@ -29,14 +31,29 @@ public final class Models extends SimplePreparableReloadListener<Map<Identifier,
 
     @Override
     protected Map<Identifier, ModelAsset> prepare(ResourceManager resources, ProfilerFiller profiler) {
-        var loaded = new HashMap<Identifier, ModelAsset>();
+        var definitions = new HashMap<Identifier, Definition>();
         var textures = new TextureResolver(resources);
         SOURCES.listMatchingResources(resources).forEach((path, file) -> {
             Identifier id = SOURCES.fileToId(path);
             try {
-                loaded.put(id, load(resources, textures, path, file));
+                definitions.put(id, load(resources, textures, path, file));
             } catch (IOException | RuntimeException | LinkageError error) {
                 Netcraft.LOGGER.error("Could not load DirectX model {}", id, error);
+            }
+        });
+        var sources = new HashMap<Identifier, Scene>();
+        definitions.forEach((id, definition) -> sources.put(id, definition.scene()));
+        var loaded = new HashMap<Identifier, ModelAsset>();
+        definitions.forEach((id, definition) -> {
+            try {
+                Scene scene = clips.add(definition.scene(), definition.clips(), sources);
+                String animation = definition.animation();
+                if (animation != null && !scene.animations().containsKey(animation)) {
+                    throw new IllegalArgumentException("Unknown animation " + animation);
+                }
+                loaded.put(id, new ModelAsset(scene, definition.surfaces(), animation, definition.scale()));
+            } catch (RuntimeException error) {
+                Netcraft.LOGGER.error("Could not configure DirectX model {}", id, error);
             }
         });
         return Map.copyOf(loaded);
@@ -47,7 +64,7 @@ public final class Models extends SimplePreparableReloadListener<Map<Identifier,
         assets = prepared;
     }
 
-    private ModelAsset load(ResourceManager resources, TextureResolver textures, Identifier path, Resource file) throws IOException {
+    private Definition load(ResourceManager resources, TextureResolver textures, Identifier path, Resource file) throws IOException {
         Scene scene;
         try (var input = file.open()) {
             scene = importer.read(input);
@@ -83,14 +100,12 @@ public final class Models extends SimplePreparableReloadListener<Map<Identifier,
             }
         }
         String animation = config.has("animation") ? config.get("animation").getAsString() : null;
-        if (animation != null && !scene.animations().containsKey(animation)) {
-            throw new IOException("Unknown animation " + animation);
-        }
         double scale = config.has("scale") ? config.get("scale").getAsDouble() : 1.0;
         if (!Double.isFinite(scale) || scale <= 0.0 || scale > Float.MAX_VALUE) {
             throw new IOException("Scale must be finite and positive");
         }
-        return new ModelAsset(scene, surfaces, animation, scale);
+        JsonObject ranges = config.has("clips") ? config.getAsJsonObject("clips") : new JsonObject();
+        return new Definition(scene, surfaces, animation, scale, ranges);
     }
 
     private boolean[] vertexAlpha(Scene scene) {
@@ -102,5 +117,8 @@ public final class Models extends SimplePreparableReloadListener<Map<Identifier,
             }
         }
         return result;
+    }
+
+    private record Definition(Scene scene, List<Surface> surfaces, String animation, double scale, JsonObject clips) {
     }
 }

@@ -6,12 +6,24 @@ import java.util.Map;
 import org.joml.Quaternionfc;
 import org.joml.Vector3fc;
 
-public record Animation(double duration, double ticksPerSecond, Map<Integer, Channel> channels) {
+public record Animation(double duration, double ticksPerSecond, Map<Integer, Channel> channels, double sourceStart) {
     public Animation {
-        if (!Double.isFinite(duration) || duration < 0.0 || !Double.isFinite(ticksPerSecond) || ticksPerSecond <= 0.0) {
+        if (!Double.isFinite(sourceStart) || sourceStart < 0.0 || !Double.isFinite(sourceStart + duration)
+                || duration < 0.0 || !Double.isFinite(ticksPerSecond) || ticksPerSecond <= 0.0) {
             throw new IllegalArgumentException("Invalid animation duration or tick rate");
         }
         channels = Map.copyOf(channels);
+    }
+
+    public Animation(double duration, double ticksPerSecond, Map<Integer, Channel> channels) {
+        this(duration, ticksPerSecond, channels, 0.0);
+    }
+
+    public Animation slice(double start, double end) {
+        if (!Double.isFinite(start) || !Double.isFinite(end) || start < 0.0 || end < start || end > duration) {
+            throw new IllegalArgumentException("Animation range must be within the source timeline");
+        }
+        return new Animation(end - start, ticksPerSecond, channels, sourceStart + start);
     }
 
     public record Channel(List<Key<Vector3fc>> positions, List<Key<Quaternionfc>> rotations, List<Key<Vector3fc>> scales) {

@@ -16,7 +16,7 @@ public final class Pose {
         if (playback instanceof Playback.Bind) {
             animation = null;
         }
-        double time = animation == null ? 0.0 : playback.tick(animation, seconds);
+        double time = animation == null ? 0.0 : animation.sourceStart() + playback.tick(animation, seconds);
         boolean interpolate = playback.sampling() == Playback.Sampling.INTERPOLATE;
         Matrix4f[] globals = new Matrix4f[scene.nodes().size()];
         for (int i = 0; i < globals.length; i++) {

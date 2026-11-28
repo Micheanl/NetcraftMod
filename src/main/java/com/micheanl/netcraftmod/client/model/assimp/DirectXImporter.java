@@ -55,8 +55,10 @@ public final class DirectXImporter {
     }
 
     private Scene copy(AIScene source) {
-        if (source.mRootNode() == null || source.mNumMeshes() == 0 || (source.mFlags() & AI_SCENE_FLAGS_INCOMPLETE) != 0) {
-            throw new IllegalArgumentException("The scene has no complete renderable meshes");
+        boolean hasMeshes = source.mNumMeshes() > 0 && (source.mFlags() & AI_SCENE_FLAGS_INCOMPLETE) == 0;
+        boolean animationOnly = source.mNumMeshes() == 0 && source.mNumAnimations() > 0;
+        if (source.mRootNode() == null || (!hasMeshes && !animationOnly)) {
+            throw new IllegalArgumentException("The scene has no complete meshes or skeletal animations");
         }
         var hierarchy = hierarchyReader.read(source.mRootNode());
         var meshes = new ArrayList<Mesh>(source.mNumMeshes());
