@@ -1,0 +1,106 @@
+package com.micheanl.netcraftmod.client.model.asset;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.micheanl.netcraftmod.Netcraft;
+import com.micheanl.netcraftmod.client.model.assimp.DirectXImporter;
+import com.micheanl.netcraftmod.client.model.scene.Scene;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+
+public final class Models extends SimplePreparableReloadListener<Map<Identifier, ModelAsset>> {
+    private static final FileToIdConverter SOURCES = new FileToIdConverter("models/x", ".x");
+    private final DirectXImporter importer = new DirectXImporter();
+    private final MaterialResolver materialResolver = new MaterialResolver();
+    private volatile Map<Identifier, ModelAsset> assets = Map.of();
+
+    public Map<Identifier, ModelAsset> assets() {
+        return assets;
+    }
+
+    @Override
+    protected Map<Identifier, ModelAsset> prepare(ResourceManager resources, ProfilerFiller profiler) {
+        var loaded = new HashMap<Identifier, ModelAsset>();
+        var textures = new TextureResolver(resources);
+        SOURCES.listMatchingResources(resources).forEach((path, file) -> {
+            Identifier id = SOURCES.fileToId(path);
+            try {
+                loaded.put(id, load(resources, textures, path, file));
+            } catch (IOException | RuntimeException | LinkageError error) {
+                Netcraft.LOGGER.error("Could not load DirectX model {}", id, error);
+            }
+        });
+        return Map.copyOf(loaded);
+    }
+
+    @Override
+    protected void apply(Map<Identifier, ModelAsset> prepared, ResourceManager resources, ProfilerFiller profiler) {
+        assets = prepared;
+    }
+
+    private ModelAsset load(ResourceManager resources, TextureResolver textures, Identifier path, Resource file) throws IOException {
+        Scene scene;
+        try (var input = file.open()) {
+            scene = importer.read(input);
+        }
+        if (!scene.unresolvedNodes().isEmpty()) {
+            Netcraft.LOGGER.warn("DirectX model {} has absent or ambiguous animation nodes: {}", path, scene.unresolvedNodes());
+        }
+
+        Identifier settings = path.withPath(path.getPath().substring(0, path.getPath().length() - 2) + ".json");
+        JsonObject config = new JsonObject();
+        var resource = resources.getResource(settings);
+        if (resource.isPresent()) {
+            try (var reader = resource.get().openAsReader()) {
+                config = JsonParser.parseReader(reader).getAsJsonObject();
+            }
+        }
+        var overrides = config.has("materials") ? config.getAsJsonObject("materials") : new JsonObject();
+        var materialKeys = new HashSet<String>();
+        boolean[] vertexAlpha = vertexAlpha(scene);
+        var surfaces = new ArrayList<Surface>();
+        for (int i = 0; i < scene.materials().size(); i++) {
+            var material = scene.materials().get(i);
+            String index = Integer.toString(i);
+            materialKeys.add(index);
+            materialKeys.add(material.name());
+            String key = overrides.has(index) ? index : material.name();
+            var override = overrides.getAsJsonObject(key);
+            surfaces.add(materialResolver.resolve(material, override == null ? new JsonObject() : override, path, textures, vertexAlpha[i]));
+        }
+        for (String key : overrides.keySet()) {
+            if (!materialKeys.contains(key)) {
+                throw new IOException("Unknown material override " + key);
+            }
+        }
+        String animation = config.has("animation") ? config.get("animation").getAsString() : null;
+        if (animation != null && !scene.animations().containsKey(animation)) {
+            throw new IOException("Unknown animation " + animation);
+        }
+        double scale = config.has("scale") ? config.get("scale").getAsDouble() : 1.0;
+        if (!Double.isFinite(scale) || scale <= 0.0 || scale > Float.MAX_VALUE) {
+            throw new IOException("Scale must be finite and positive");
+        }
+        return new ModelAsset(scene, surfaces, animation, scale);
+    }
+
+    private boolean[] vertexAlpha(Scene scene) {
+        boolean[] result = new boolean[scene.materials().size()];
+        for (var mesh : scene.meshes()) {
+            float[] colors = mesh.colors();
+            for (int i = 3; !result[mesh.material()] && i < colors.length; i += 4) {
+                result[mesh.material()] = colors[i] < 1.0F;
+            }
+        }
+        return result;
+    }
+}

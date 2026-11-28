@@ -1,0 +1,88 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+String modId = providers.gradleProperty('mod_id').get()
+String neoForgeVersion = providers.gradleProperty('neo_version').get()
+base.archivesName = modId
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+File generatedResources = file('src/generated/resources')
+File mainResources = file('src/main/resources')
+sourceSets.main.resources {
+    srcDir(generatedResources)
+    exclude('**/.cache/**')
+}
+
+String lwjglVersion = '3.4.3'
+def assimpBindings = configurations.dependencyScope('assimpBindings')
+def assimpNatives = configurations.dependencyScope('assimpNatives')
+def assimpLibraries = configurations.resolvable('assimpLibraries') {
+    extendsFrom(assimpBindings.get())
+    transitive = false
+}
+def assimpNativeLibraries = configurations.resolvable('assimpNativeLibraries') {
+    extendsFrom(assimpNatives.get())
+    transitive = false
+}
+
+def assimpJar = tasks.register('assimpJar', Jar) {
+    archiveBaseName = 'netcraft-assimp'
+    archiveVersion = lwjglVersion
+    destinationDirectory = layout.buildDirectory.dir('intermediates/assimp')
+    manifest.attributes('Multi-Release': 'true', 'Automatic-Module-Name': 'org.lwjgl.assimp', 'FMLModType': 'LIBRARY')
+    from('src/main/licenses') {
+        into('META-INF/licenses')
+    }
+    from(assimpLibraries.map { configuration -> configuration.collect { zipTree(it) } }) {
+        exclude('META-INF/MANIFEST.MF', 'META-INF/INDEX.LIST')
+    }
+    from(assimpNativeLibraries.map { configuration -> configuration.collect { zipTree(it) } }) {
+        include('*/**/org/lwjgl/assimp/*.dll', '*/**/org/lwjgl/assimp/*.so', '*/**/org/lwjgl/assimp/*.dylib')
+    }
+}
+
+dependencies {
+    add('assimpBindings', "org.lwjgl:lwjgl-assimp:${lwjglVersion}")
+    ['linux', 'linux-arm64', 'macos', 'macos-arm64', 'windows', 'windows-arm64'].each { platform ->
+        add('assimpNatives', "org.lwjgl:lwjgl-assimp:${lwjglVersion}:natives-${platform}")
+    }
+    implementation(files(assimpJar))
+    jarJar(files(assimpJar))
+}
+
+neoForge {
+    version = neoForgeVersion
+
+    runs {
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+
+        data {
+            clientData()
+            programArguments.addAll([
+                    '--mod', modId,
+                    '--all',
+                    '--output', generatedResources.absolutePath,
+                    '--existing', mainResources.absolutePath,
+            ])
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods.register(modId) {
+        sourceSet(sourceSets.main)
+    }
+}

@@ -1,0 +1,36 @@
+
+license="All Rights Reserved"
+
+[[mods]] #mandatory
+
+modId="netcraft" #mandatory
+
+version="0.01-neoforge-mc26.3" #mandatory
+
+displayName="Netcraft" #mandatory
+
+authors=" Michael Chen"
+
+description='''
+Example mod description.
+'''
+
+[[mixins]]
+config="netcraft.mixins.json"
+
+#[[accessTransformers]]
+#file="META-INF/accesstransformer.cfg"
+
+[[dependencies.netcraft]] #optional
+    modId="neoforge" #mandatory
+    type="required" #mandatory
+    versionRange="[26.3.0.118,)" #mandatory
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.netcraft]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.3]"
+    ordering="NONE"
+    side="BOTH"
