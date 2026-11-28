@@ -85,6 +85,7 @@ public final class Pipelines {
                         .withUniform("MeshDraw", UniformType.UNIFORM_BUFFER)
                         .withUniform("DiffuseSampler", UniformType.COMBINED_IMAGE_SAMPLER)
                         .withUniform("OpacitySampler", UniformType.COMBINED_IMAGE_SAMPLER)
+                        .withUniform("LightmapSampler", UniformType.COMBINED_IMAGE_SAMPLER)
                         .build())
                 .withVertexBinding(0, VERTEX)
                 .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)

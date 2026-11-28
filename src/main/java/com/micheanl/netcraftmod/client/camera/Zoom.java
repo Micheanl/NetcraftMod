@@ -1,9 +1,9 @@
 package com.micheanl.netcraftmod.client.camera;
 
 final class Zoom {
-    private static final float DEFAULT_DISTANCE = 24.5F;
-    private static final float MIN_DISTANCE = 9.0F;
-    private static final float MAX_DISTANCE = 34.0F;
+    private static final float DEFAULT_DISTANCE = 16.0F;
+    private static final float MIN_DISTANCE = 7.0F;
+    private static final float MAX_DISTANCE = 26.0F;
     private static final double WHEEL_FACTOR = 1.14;
     private static final double EASE_SECONDS = 0.105;
 

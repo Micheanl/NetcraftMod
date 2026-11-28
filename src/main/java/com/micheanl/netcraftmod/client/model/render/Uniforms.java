@@ -5,6 +5,7 @@ import com.micheanl.netcraftmod.client.model.scene.Mesh;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.device.GpuDevice;
+import net.minecraft.util.LightCoordsUtil;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3fc;
@@ -21,7 +22,7 @@ final class Uniforms {
     }
 
     void upload(CommandEncoder encoder, GpuBuffer uniform, Matrix4fc view, Surface material,
-                Mesh mesh, int node, Matrix4f[] globals, float light, Vector3fc lightDirection) {
+                Mesh mesh, int node, Matrix4f[] globals, int lightCoords, Vector3fc lightDirection) {
         int usedBytes = HEADER_BYTES + (mesh.bones().size() + 1) * MATRIX_BYTES;
         try (MemoryStack stack = MemoryStack.stackPush()) {
             var bytes = stack.malloc(usedBytes);
@@ -30,9 +31,9 @@ final class Uniforms {
             bytes.putFloat(80, material.alphaMode().ordinal());
             bytes.putFloat(84, material.cutoff());
             bytes.putFloat(88, material.opacityChannel());
-            bytes.putFloat(92, light);
+            bytes.putFloat(92, LightCoordsUtil.block(lightCoords) * 16.0F);
             lightDirection.get(96, bytes);
-            bytes.putFloat(108, 0.0F);
+            bytes.putFloat(108, LightCoordsUtil.sky(lightCoords) * 16.0F);
             material.emissive().get(112, bytes);
             bytes.putFloat(124, 0.0F);
             material.specular().get(128, bytes);

@@ -15,7 +15,7 @@ public record Assembly(List<Surface> surfaces, Map<String, Part> parts) {
         parts = Map.copyOf(parts);
     }
 
-    public record Part(ModelAsset asset, int socket, Rig rig, Set<Integer> hidden) {
+    public record Part(ModelAsset asset, int socket, Rig rig, Set<Integer> hidden, boolean headTurn) {
         public Part {
             hidden = Set.copyOf(hidden);
         }

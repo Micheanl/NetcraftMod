@@ -19,11 +19,18 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 public final class Targeting {
+    private static HitResult hovered;
+
     private Targeting() {
+    }
+
+    public static HitResult hovered() {
+        return hovered;
     }
 
     public static boolean update(Minecraft minecraft, float partialTick) {
         if (!Cursor.accepts(minecraft)) {
+            hovered = null;
             return false;
         }
 
@@ -31,11 +38,13 @@ public final class Targeting {
         LocalPlayer player = minecraft.player;
         var camera = minecraft.gameRenderer.mainCamera();
         if (level == null || player == null || camera.entity() != player || !camera.isInitialized()) {
+            hovered = null;
             return false;
         }
 
         var ray = Sightline.through(camera.position(), camera.getViewRotationProjectionMatrix(new Matrix4f()), Cursor.position());
         if (ray == null) {
+            hovered = null;
             return false;
         }
         Vec3 eye = player.getEyePosition(partialTick);
@@ -45,15 +54,18 @@ public final class Targeting {
             reach = Math.max(reach, weaponRange.effectiveMaxRange(player) + weaponRange.hitboxMargin());
         }
 
-        HitResult hovered = closest(level, player, ray, Math.max(eye.distanceTo(ray.start()) + reach + 1, 32.0));
-        Vec3 point = hovered.getLocation();
-        boolean extended = hovered instanceof EntityHitResult && weaponRange != null && weaponRange.isInRange(player, point);
-        HitResult available = Reach.contains(eye, hovered, player.blockInteractionRange(), player.entityInteractionRange(), extended,
+        HitResult closest = closest(level, player, ray, Math.max(eye.distanceTo(ray.start()) + reach + 1, 32.0));
+        hovered = closest;
+        Vec3 point = closest.getLocation();
+        boolean extended = closest instanceof EntityHitResult && weaponRange != null && weaponRange.isInRange(player, point);
+        HitResult available = Reach.contains(eye, closest, player.blockInteractionRange(), player.entityInteractionRange(), extended,
                 () -> trace(level, player, eye, point, ClipContext.Block.COLLIDER))
-                ? hovered : miss(hovered.getLocation(), ray.direction());
+                ? closest : miss(closest.getLocation(), ray.direction());
         minecraft.hitResult = available;
         minecraft.crosshairPickEntity = available instanceof EntityHitResult entity ? entity.getEntity() : null;
-        face(player, eye, aimPoint(ray, hovered, player.getY()));
+        if (Facing.aims(minecraft, player)) {
+            face(player, eye, aimPoint(ray, hovered, player.getY()));
+        }
         return true;
     }
 

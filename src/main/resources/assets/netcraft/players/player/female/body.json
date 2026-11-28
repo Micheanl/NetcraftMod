@@ -1,0 +1,21 @@
+{
+  "head": {
+    "head": {
+      "model": "netcraft:player/female/head",
+      "socket": "bn_head_01",
+      "head_turn": true
+    }
+  },
+  "hair": {
+    "default": {
+      "model": "netcraft:player/female/hair",
+      "socket": "bn_head_01",
+      "head_turn": true
+    }
+  },
+  "default": {
+    "hair": {
+      "hair": "default"
+    }
+  }
+}

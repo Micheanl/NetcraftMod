@@ -1,0 +1,193 @@
+{
+  "materials": {
+    "0": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "1": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "2": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "3": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "4": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "5": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "6": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "7": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "8": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "9": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "10": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "11": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "12": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "13": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "14": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "15": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "16": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "17": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "18": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "19": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "20": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "21": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "22": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "23": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "24": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "25": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "26": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "27": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "28": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "29": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "30": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "31": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "32": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "33": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "34": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "35": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "36": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "37": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "38": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "39": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "40": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "41": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "42": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "43": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "44": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "45": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "46": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "47": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "48": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "49": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "50": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "51": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "52": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "53": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "54": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "55": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "56": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "57": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "58": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "59": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "60": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "61": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    },
+    "62": {
+      "texture": "netcraft:textures/character/female/hair.png"
+    }
+  }
+}

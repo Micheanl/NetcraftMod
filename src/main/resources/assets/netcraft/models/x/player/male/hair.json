@@ -1,0 +1,49 @@
+{
+  "materials": {
+    "0": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "1": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "2": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "3": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "4": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "5": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "6": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "7": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "8": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "9": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "10": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "11": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "12": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "13": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    },
+    "14": {
+      "texture": "netcraft:textures/character/male/hair.png"
+    }
+  }
+}

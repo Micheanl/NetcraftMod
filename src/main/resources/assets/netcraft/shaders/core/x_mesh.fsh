@@ -3,10 +3,12 @@
 
 #include <minecraft:fog.glsl>
 #include <minecraft:oit.glsl>
+#include <minecraft:sample_lightmap.glsl>
 #include <netcraft:x_draw.glsl>
 
 uniform sampler2D DiffuseSampler;
 uniform sampler2D OpacitySampler;
+uniform sampler2D LightmapSampler;
 
 layout(location = 0) in vec2 uv;
 layout(location = 1) in vec3 normal;
@@ -42,7 +44,8 @@ void main() {
     vec3 reflection = reflect(-direction, surfaceNormal);
     float specular = diffuse > 0.0 && Specular.w > 0.0 && length(viewPosition) > 0.0
         ? pow(max(0.0, dot(reflection, normalize(-viewPosition))), Specular.w) : 0.0;
-    color.rgb = (color.rgb * (0.55 + diffuse * 0.45) + Specular.rgb * specular) * Material.w + Emissive.rgb;
+    vec4 lightmapColor = sample_lightmap(LightmapSampler, ivec2(Material.w, LightDirection.w));
+    color.rgb = (color.rgb * (0.55 + diffuse * 0.45) + Specular.rgb * specular) * lightmapColor.rgb + Emissive.rgb;
     vec4 fogColor = FogColor;
 #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);

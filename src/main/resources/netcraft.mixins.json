@@ -9,7 +9,10 @@
     "camera.Perspective",
     "camera.ViewBob",
     "interaction.Mouse",
-    "interaction.Pick"
+    "interaction.Pick",
+    "player.Body",
+    "player.HeldItem",
+    "player.Sprinting"
   ],
   "injectors": {
     "defaultRequire": 1

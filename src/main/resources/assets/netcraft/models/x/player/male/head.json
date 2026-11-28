@@ -1,0 +1,172 @@
+{
+  "materials": {
+    "0": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "1": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "2": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "3": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "4": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "5": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "6": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "7": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "8": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "9": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "10": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "11": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "12": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "13": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "14": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "15": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "16": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "17": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "18": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "19": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "20": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "21": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "22": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "23": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "24": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "25": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "26": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "27": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "28": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "29": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "30": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "31": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "32": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "33": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "34": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "35": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "36": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "37": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "38": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "39": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "40": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "41": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "42": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "43": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "44": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "45": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "46": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "47": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "48": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "49": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "50": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "51": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "52": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "53": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "54": {
+      "texture": "netcraft:textures/character/male/body.png"
+    },
+    "55": {
+      "texture": "netcraft:textures/character/male/body.png"
+    }
+  }
+}

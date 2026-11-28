@@ -42,7 +42,8 @@ final class Parts {
             }
         }
         Rig rig = socket < 0 ? Rig.bind(body, asset.scene()) : null;
-        return new Assembly.Part(asset, socket, rig, hidden);
+        boolean headTurn = definition.has("head_turn") && definition.get("head_turn").getAsBoolean();
+        return new Assembly.Part(asset, socket, rig, hidden, headTurn);
     }
 
     private int node(Scene scene, String name) {

@@ -20,7 +20,7 @@ import static org.lwjgl.assimp.Assimp.*;
 
 public final class DirectXImporter {
     private static final int MAX_FILE_BYTES = 64 * 1024 * 1024;
-    private static final int FLAGS = aiProcess_Triangulate | aiProcess_JoinIdenticalVertices
+    private static final int FLAGS = aiProcess_Triangulate
             | aiProcess_GenSmoothNormals | aiProcess_LimitBoneWeights
             | aiProcess_SortByPType | aiProcess_FlipUVs;
 
@@ -30,6 +30,10 @@ public final class DirectXImporter {
     private final AnimationReader animationReader = new AnimationReader();
 
     public Scene read(InputStream source) throws IOException {
+        return read(source, false);
+    }
+
+    public Scene read(InputStream source, boolean allowSkeleton) throws IOException {
         byte[] bytes = source.readNBytes(MAX_FILE_BYTES + 1);
         if (bytes.length < 16 || bytes.length > MAX_FILE_BYTES
                 || bytes[0] != 'x' || bytes[1] != 'o' || bytes[2] != 'f' || bytes[3] != ' ') {
@@ -43,7 +47,7 @@ public final class DirectXImporter {
                 throw new IOException("Assimp rejected the DirectX scene: " + aiGetErrorString());
             }
             try {
-                return copy(scene);
+                return copy(scene, allowSkeleton);
             } catch (IllegalArgumentException error) {
                 throw new IOException("Invalid DirectX scene: " + error.getMessage(), error);
             } finally {
@@ -54,10 +58,10 @@ public final class DirectXImporter {
         }
     }
 
-    private Scene copy(AIScene source) {
+    private Scene copy(AIScene source, boolean allowSkeleton) {
         boolean hasMeshes = source.mNumMeshes() > 0 && (source.mFlags() & AI_SCENE_FLAGS_INCOMPLETE) == 0;
-        boolean animationOnly = source.mNumMeshes() == 0 && source.mNumAnimations() > 0;
-        if (source.mRootNode() == null || (!hasMeshes && !animationOnly)) {
+        boolean skeleton = source.mNumMeshes() == 0 && (source.mNumAnimations() > 0 || allowSkeleton);
+        if (source.mRootNode() == null || (!hasMeshes && !skeleton)) {
             throw new IllegalArgumentException("The scene has no complete meshes or skeletal animations");
         }
         var hierarchy = hierarchyReader.read(source.mRootNode());

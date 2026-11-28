@@ -48,10 +48,18 @@ public final class Wardrobe extends SimplePreparableReloadListener<Map<Identifie
         return true;
     }
 
-    public synchronized Assembly assembly(ClientLevel world, UUID id, Identifier model, ModelAsset body) {
-        Selection selection = selections.get(id);
-        return selection != null && selection.body() == body && selection.model().equals(model) && world.getPlayerByUUID(id) != null
-                ? selection.assembly() : Assembly.EMPTY;
+    public Assembly assembly(ClientLevel world, UUID id, Identifier model, ModelAsset body) {
+        Player player = world.getPlayerByUUID(id);
+        return player == null ? Assembly.EMPTY : assembly(player, model, body);
+    }
+
+    synchronized Assembly assembly(Player player, Identifier model, ModelAsset body) {
+        Selection selection = selections.get(player.getUUID());
+        if (selection != null && selection.body() == body && selection.model().equals(model)) {
+            return selection.assembly();
+        }
+        Profile profile = profiles.get(model);
+        return profile != null && profile.body() == body ? profile.defaults() : Assembly.EMPTY;
     }
 
     public synchronized void clear() {
@@ -67,7 +75,7 @@ public final class Wardrobe extends SimplePreparableReloadListener<Map<Identifie
             try (var reader = resource.openAsReader()) {
                 var config = JsonParser.parseReader(reader).getAsJsonObject();
                 definitions.put(id, new Definition(skins.read(id, section(config, "skins"), textures),
-                        section(config, "hair"), section(config, "fashion")));
+                        section(config, "head"), section(config, "hair"), section(config, "fashion"), defaults(config, id)));
             } catch (IOException | RuntimeException | LinkageError error) {
                 Netcraft.LOGGER.error("Could not load player appearance {}", id, error);
             }
@@ -85,9 +93,16 @@ public final class Wardrobe extends SimplePreparableReloadListener<Map<Identifie
                 Netcraft.LOGGER.error("Missing body model for player appearance {}", id);
                 return;
             }
-            loaded.put(id, new Profile(body, skins.bind(id, body, definition.skins()),
+            var profile = new Profile(body, skins.bind(id, body, definition.skins()),
+                    parts.load(id, "head", body.scene(), definition.head(), assets),
                     parts.load(id, "hair", body.scene(), definition.hair(), assets),
-                    parts.load(id, "fashion", body.scene(), definition.fashion(), assets)));
+                    parts.load(id, "fashion", body.scene(), definition.fashion(), assets), Assembly.EMPTY);
+            if (!profile.accepts(definition.defaults())) {
+                Netcraft.LOGGER.warn("Default appearance of {} references unavailable options", id);
+            } else if (!definition.defaults().equals(Appearance.EMPTY)) {
+                profile = profile.withDefaults(definition.defaults());
+            }
+            loaded.put(id, profile);
         });
         profiles = loaded;
         selections.replaceAll((id, selection) -> {
@@ -101,14 +116,36 @@ public final class Wardrobe extends SimplePreparableReloadListener<Map<Identifie
         return config.has(name) ? config.getAsJsonObject(name) : new JsonObject();
     }
 
-    record Definition(Map<String, Map<String, Image>> skins, JsonObject hair, JsonObject fashion) {
+    private Appearance defaults(JsonObject config, Identifier id) {
+        if (!config.has("default")) {
+            return Appearance.EMPTY;
+        }
+        try {
+            var selection = config.getAsJsonObject("default");
+            var skin = selection.get("skin");
+            return new Appearance(skin == null || skin.isJsonNull() ? null : skin.getAsString(),
+                    slots(section(selection, "hair")), slots(section(selection, "fashion")));
+        } catch (RuntimeException error) {
+            Netcraft.LOGGER.error("Could not configure default appearance of {}", id, error);
+            return Appearance.EMPTY;
+        }
+    }
+
+    private Map<String, String> slots(JsonObject values) {
+        var slots = new HashMap<String, String>();
+        values.asMap().forEach((slot, option) -> slots.put(slot, option.getAsString()));
+        return slots;
+    }
+
+    record Definition(Map<String, Map<String, Image>> skins, JsonObject head, JsonObject hair, JsonObject fashion,
+                      Appearance defaults) {
     }
 
     private record Selection(Identifier model, Appearance appearance, ModelAsset body, Assembly assembly) {
     }
 
-    private record Profile(ModelAsset body, Map<String, List<Surface>> skins,
-                           Map<String, Assembly.Part> hair, Map<String, Assembly.Part> fashion) {
+    private record Profile(ModelAsset body, Map<String, List<Surface>> skins, Map<String, Assembly.Part> head,
+                           Map<String, Assembly.Part> hair, Map<String, Assembly.Part> fashion, Assembly defaults) {
         boolean accepts(Appearance appearance) {
             return (appearance.skin() == null || skins.containsKey(appearance.skin()))
                     && hair.keySet().containsAll(appearance.hair().values())
@@ -117,9 +154,14 @@ public final class Wardrobe extends SimplePreparableReloadListener<Map<Identifie
 
         Assembly assemble(Appearance appearance) {
             var parts = new HashMap<String, Assembly.Part>();
+            head.forEach((name, part) -> parts.put("head/" + name, part));
             collect(parts, "hair/", hair, appearance.hair());
             collect(parts, "fashion/", fashion, appearance.fashion());
             return new Assembly(appearance.skin() == null ? null : skins.get(appearance.skin()), parts);
+        }
+
+        Profile withDefaults(Appearance appearance) {
+            return new Profile(body, skins, head, hair, fashion, assemble(appearance));
         }
 
         private void collect(Map<String, Assembly.Part> resolved, String category, Map<String, Assembly.Part> options,

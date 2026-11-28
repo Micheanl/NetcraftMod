@@ -5,6 +5,7 @@ import java.util.Map;
 import org.joml.Matrix4f;
 
 public final class Rig {
+    private static final float TOLERANCE = 0.3F;
     private final int[] joints;
     private final Scene part;
 
@@ -23,7 +24,7 @@ public final class Rig {
         for (int i = 0; i < joints.length; i++) {
             String name = part.nodes().get(i).name();
             int index = bodyNames.getOrDefault(name, -1);
-            joints[i] = index >= 0 && partNames.get(name) == i && bodyBind[index].equals(partBind[i], 0.0001F) ? index : -1;
+            joints[i] = index >= 0 && partNames.get(name) == i && bodyBind[index].equals(partBind[i], TOLERANCE) ? index : -1;
         }
         for (var mesh : part.meshes()) {
             for (var bone : mesh.bones()) {
@@ -49,6 +50,10 @@ public final class Rig {
             }
         }
         return globals;
+    }
+
+    public int joint(int partNode) {
+        return joints[partNode];
     }
 
     private static Map<String, Integer> names(Scene scene) {

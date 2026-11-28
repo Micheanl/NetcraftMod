@@ -1,0 +1,31 @@
+{
+  "materials": {
+    "0": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "1": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "2": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "3": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "4": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "5": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "6": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "7": {
+      "texture": "netcraft:textures/character/female/body.png"
+    },
+    "8": {
+      "texture": "netcraft:textures/character/female/body.png"
+    }
+  }
+}

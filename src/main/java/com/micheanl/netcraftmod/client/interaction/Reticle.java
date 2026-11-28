@@ -4,21 +4,13 @@ import com.micheanl.netcraftmod.Netcraft;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
-import net.minecraft.util.Util;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 public final class Reticle {
-    private static final Identifier POINTER = Identifier.fromNamespaceAndPath(Netcraft.MODID, "hud/pointer");
-    private static final int IDLE = 0xfff4f4f4;
-    private static final int BLOCK = 0xffd4f0e7;
-    private static final int ENTITY = 0xfff4e3cb;
-
-    private long drawnAt;
-    private float blockFocus;
-    private float entityFocus;
+    private static final int SIZE = 32;
 
     public void extract(RenderGuiLayerEvent.Pre event) {
         if (!VanillaGuiLayers.CROSSHAIR.equals(event.getName())) {
@@ -32,21 +24,55 @@ public final class Reticle {
         var graphics = event.getGuiGraphics();
         var position = Cursor.position();
         var hit = minecraft.getCameraEntity() == minecraft.player ? minecraft.hitResult : null;
-        update(hit == null ? HitResult.Type.MISS : hit.getType(), Util.getNanos());
-        int accent = ARGB.srgbLerp(entityFocus, ARGB.srgbLerp(blockFocus, IDLE, BLOCK), ENTITY);
+        var raw = minecraft.getCameraEntity() == minecraft.player ? Targeting.hovered() : null;
+        CursorSprite cursor = select(minecraft, hit, raw);
+
+        float x = (float) (graphics.guiWidth() * position.x());
+        float y = (float) (graphics.guiHeight() * position.y());
+        float scale = 1.0F / Math.max(1, minecraft.getWindow().getGuiScale());
 
         var pose = graphics.pose();
         pose.pushMatrix();
-        pose.translate((float) (graphics.guiWidth() * position.x()), (float) (graphics.guiHeight() * position.y()));
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, POINTER, -2, -2, 14, 16, accent);
+        pose.translate(x, y);
+        pose.scale(scale, scale);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, cursor.sprite(), -cursor.hotspotX(), -cursor.hotspotY(),
+                SIZE, SIZE, 0xFFFFFFFF);
         pose.popMatrix();
         event.setCanceled(true);
     }
 
-    private void update(HitResult.Type type, long now) {
-        float progress = drawnAt == 0 ? 1.0F : (float) -Math.expm1(-(now - drawnAt) / 80_000_000.0);
-        drawnAt = now;
-        blockFocus += ((type == HitResult.Type.BLOCK ? 1.0F : 0.0F) - blockFocus) * progress;
-        entityFocus += ((type == HitResult.Type.ENTITY ? 1.0F : 0.0F) - entityFocus) * progress;
+    private static CursorSprite select(Minecraft minecraft, HitResult hit, HitResult raw) {
+        var player = minecraft.player;
+        if (player == null) {
+            return sprite("cursor", 6, 4);
+        }
+        if (minecraft.gameMode != null && minecraft.gameMode.isDestroying()) {
+            return sprite("hand", 6, 2);
+        }
+        if (player.isUsingItem() || minecraft.options.keyUse.isDown()) {
+            return sprite("hand", 6, 2);
+        }
+        if (hit != null && hit.getType() != HitResult.Type.MISS) {
+            if (hit.getType() == HitResult.Type.ENTITY) {
+                return sprite("link", 6, 3);
+            }
+            if (hit instanceof BlockHitResult block && minecraft.level != null
+                    && minecraft.level.getBlockEntity(block.getBlockPos()) != null) {
+                return sprite("hand", 6, 2);
+            }
+            return sprite("plus", 3, 0);
+        }
+        if (raw != null && raw.getType() != HitResult.Type.MISS) {
+            return sprite("forbidden", 6, 4);
+        }
+        return sprite("cursor", 6, 4);
+    }
+
+    private static CursorSprite sprite(String name, int hotspotX, int hotspotY) {
+        return new CursorSprite(Identifier.fromNamespaceAndPath(Netcraft.MODID, "hud/cursor/" + name),
+                hotspotX, hotspotY);
+    }
+
+    private record CursorSprite(Identifier sprite, int hotspotX, int hotspotY) {
     }
 }

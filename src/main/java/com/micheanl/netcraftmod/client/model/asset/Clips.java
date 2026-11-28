@@ -27,12 +27,13 @@ final class Clips {
                 throw new IllegalArgumentException("Unknown animation model: " + definition.get("model"));
             }
             Animation source = find(origin, definition);
+            boolean rebind = definition.has("rebind") && definition.get("rebind").getAsBoolean();
             try {
                 double start = definition.has("start") ? definition.get("start").getAsDouble() : 0.0;
                 double end = definition.has("end") ? definition.get("end").getAsDouble() : source.duration();
                 double rate = definition.has("ticks_per_second") ? definition.get("ticks_per_second").getAsDouble() : source.ticksPerSecond();
                 Animation section = source.slice(start, end);
-                var channels = origin == scene ? section.channels() : binding.bind(origin, scene, section);
+                var channels = origin == scene ? section.channels() : binding.bind(origin, scene, section, rebind);
                 animations.put(name, new Animation(section.duration(), rate, channels, section.sourceStart()));
             } catch (IllegalArgumentException error) {
                 throw new IllegalArgumentException("Invalid animation range for " + name, error);

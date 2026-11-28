@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 
 public final class View {
     private static final float YAW = 45.0F;
-    private static final float PITCH = 52.0F;
+    private static final float PITCH = 40.0F;
     private static final float FOV = 34.0F;
     private static final View INSTANCE = new View();
 

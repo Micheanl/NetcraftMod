@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 
 final class AnimationBinding {
-    Map<Integer, Animation.Channel> bind(Scene source, Scene target, Animation animation) {
+    Map<Integer, Animation.Channel> bind(Scene source, Scene target, Animation animation, boolean rebind) {
         var names = new HashMap<String, Integer>();
         for (int i = 0; i < target.nodes().size(); i++) {
             names.merge(target.nodes().get(i).name(), i, (previous, duplicate) -> -1);
@@ -20,11 +20,14 @@ final class AnimationBinding {
             Node sourceNode = source.nodes().get(index);
             int targetIndex = names.getOrDefault(sourceNode.name(), -1);
             if (targetIndex < 0) {
+                if (rebind) {
+                    return;
+                }
                 throw new IllegalArgumentException("Missing or ambiguous target animation node: " + sourceNode.name());
             }
             Node targetNode = target.nodes().get(targetIndex);
-            if (!Objects.equals(parentName(source.nodes(), sourceNode), parentName(target.nodes(), targetNode))
-                    || !sourceNode.transform().equals(targetNode.transform(), 0.0001F)) {
+            if (!rebind && (!Objects.equals(parentName(source.nodes(), sourceNode), parentName(target.nodes(), targetNode))
+                    || !sourceNode.transform().equals(targetNode.transform(), 0.0001F))) {
                 throw new IllegalArgumentException("Incompatible bind transform or parent for animation node: " + sourceNode.name());
             }
             if (channels.putIfAbsent(targetIndex, channel) != null) {

@@ -1,6 +1,7 @@
 package com.micheanl.netcraftmod.client.interaction;
 
 import com.micheanl.netcraftmod.client.camera.View;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
@@ -32,12 +33,17 @@ public final class Cursor {
     public static void scroll(InputEvent.MouseScrollingEvent event) {
         var minecraft = Minecraft.getInstance();
         int steps = event.getAccumulatedScrollY();
-        if (steps == 0 || !accepts(minecraft) || minecraft.options.keyShift.isDown()
+        if (steps == 0 || !accepts(minecraft) || !controlled()
                 || minecraft.gui.hud.getSpectatorGui().isMenuActive()) {
             return;
         }
         View.zoom(steps);
         event.setCanceled(true);
+    }
+
+    private static boolean controlled() {
+        return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
+                || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
     }
 
     static Position position() {

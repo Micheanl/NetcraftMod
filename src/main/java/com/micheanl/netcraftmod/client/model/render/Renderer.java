@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.resources.Identifier;
@@ -81,15 +82,15 @@ public final class Renderer implements AutoCloseable {
         var instance = placement.instance();
         var asset = placement.asset();
         var scene = asset.scene();
-        var globals = pose.sample(scene, asset.selectAnimation(instance.animation()),
-                instance.playback(), placement.seconds(), instance.transition());
+        var globals = placement.transforms() == null ? pose.sample(scene, asset.selectAnimation(instance.animation()),
+                instance.playback(), placement.seconds(), instance.transition()) : placement.transforms();
         var delta = instance.position().subtract(state.cameraRenderState.pos);
         var view = new Matrix4f(state.cameraRenderState.viewRotationMatrix)
                 .translate((float) delta.x, (float) delta.y, (float) delta.z)
                 .rotateY((float) Math.toRadians(instance.yaw()))
                 .scale((float) (instance.scale() * asset.scale()));
         var lightDirection = state.cameraRenderState.viewRotationMatrix.transformDirection(new Vector3f(0.35F, 0.8F, 0.48F)).normalize();
-        var context = new DrawContext(placement.id(), device, encoder, active, placement.light(), lightDirection);
+        var context = new DrawContext(placement.id(), device, encoder, active, placement.lightCoords(), lightDirection);
         var assembly = placement.assembly();
         var surfaces = assembly.surfaces() == null ? asset.surfaces() : assembly.surfaces();
         if (assembly.parts().isEmpty()) {
@@ -105,7 +106,10 @@ public final class Renderer implements AutoCloseable {
             if (part.rig() != null) {
                 prepareModel(context, slot, model.scene(), model.surfaces(), view, part.rig().pose(globals), Set.of());
             } else {
-                var attachment = view.mul(globals[part.socket()], new Matrix4f()).scale((float) model.scale());
+                var bone = globals[part.socket()];
+                var head = placement.head();
+                var attachment = view.mul(part.headTurn() && head != null ? head.orient(bone) : bone, new Matrix4f())
+                        .scale((float) model.scale());
                 var bind = pose.sample(model.scene(), null, BIND, placement.seconds());
                 prepareModel(context, slot, model.scene(), model.surfaces(), attachment, bind, Set.of());
             }
@@ -131,7 +135,7 @@ public final class Renderer implements AutoCloseable {
                     context.active().add(key);
                     var gpu = geometry.computeIfAbsent(batch, source -> Geometry.upload(context.device(), source));
                     var buffer = palettes.computeIfAbsent(key, ignored -> uniforms.create(context.device()));
-                    uniforms.upload(context.encoder(), buffer, view, material, batch, node, globals, context.light(), context.lightDirection());
+                    uniforms.upload(context.encoder(), buffer, view, material, batch, node, globals, context.lightCoords(), context.lightDirection());
                     var center = view.transformPosition(globals[node].transformPosition(gpu.center(), new Vector3f()));
                     var draw = new Draw(gpu, buffer, textures.get(context.device(), material.texture()),
                             textures.get(context.device(), material.opacityTexture()), material.doubleSided(), center.lengthSquared());
@@ -173,13 +177,20 @@ public final class Renderer implements AutoCloseable {
         if (draws.isEmpty()) {
             return;
         }
+        var lightmap = Minecraft.getInstance().gameRenderer.levelLightmap();
+        if (lightmap == null) {
+            return;
+        }
         var sampler = RenderSystem.getSamplerCache().getSampler(
-                AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.LINEAR, FilterMode.LINEAR, false);
+                AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.NEAREST, FilterMode.NEAREST, false);
+        var lightmapSampler = RenderSystem.getSamplerCache().getSampler(
+                AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, FilterMode.LINEAR, FilterMode.LINEAR, false);
         for (Draw draw : draws) {
             pass.setPipeline(RenderSystem.getCompiledPipeline(Pipelines.select(blend, draw.doubleSided(), stage)));
             pass.setUniform("MeshDraw", draw.palette());
             pass.setUniform("DiffuseSampler", draw.diffuse(), sampler);
             pass.setUniform("OpacitySampler", draw.opacity(), sampler);
+            pass.setUniform("LightmapSampler", lightmap, lightmapSampler);
             pass.setVertexBuffer(0, draw.geometry().vertices().slice());
             pass.setIndexBuffer(draw.geometry().indices(), IndexType.INT);
             pass.drawIndexed(draw.geometry().indexCount(), 1, 0, 0, 0);
@@ -201,7 +212,7 @@ public final class Renderer implements AutoCloseable {
     }
 
     private record DrawContext(UUID id, GpuDevice device, CommandEncoder encoder, Set<DrawKey> active,
-                               float light, Vector3f lightDirection) {
+                               int lightCoords, Vector3f lightDirection) {
     }
 
     private record DrawKey(UUID id, String slot, int node, int mesh, int part) {

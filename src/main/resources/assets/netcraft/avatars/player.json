@@ -1,0 +1,82 @@
+{
+  "models": {
+    "slim": {
+      "model": "netcraft:player/female/body",
+      "hands": {
+        "right": {
+          "node": "bn_r_weapon_01",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            -84.72181,
+            -71.123665,
+            -85.34253
+          ]
+        },
+        "left": {
+          "node": "bn_l_weapon_01",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            85.341255,
+            -80.21293,
+            -94.32109
+          ]
+        }
+      }
+    },
+    "wide": {
+      "model": "netcraft:player/male/body",
+      "hands": {
+        "right": {
+          "node": "bn_r_weapon_01",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            -39.79249,
+            -69.64663,
+            -45.35124
+          ]
+        },
+        "left": {
+          "node": "bn_l_weapon_01",
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            49.183033,
+            -71.74631,
+            -140.01614
+          ]
+        }
+      }
+    }
+  },
+  "force": "auto",
+  "yaw_offset": 0.0,
+  "fade_seconds": 0.12,
+  "actions": {
+    "idle": "stand",
+    "walk": "walk",
+    "run": "run",
+    "crouch": "sneak",
+    "climb": "climb",
+    "attack": "stand_attack",
+    "use": "stand_eat",
+    "death": "death",
+    "sleep": "action_sleep",
+    "swim": "swim",
+    "ride": "ride01_stand"
+  }
+}
