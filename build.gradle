@@ -58,6 +58,7 @@ neoForge {
     runs {
         client {
             client()
+            taskBefore(tasks.named('prepareClientRun'))
         }
 
         server {

@@ -3,6 +3,14 @@
   "package": "com.micheanl.netcraftmod.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
+  "client": [
+    "camera.Input",
+    "camera.Position",
+    "camera.Perspective",
+    "camera.ViewBob",
+    "interaction.Mouse",
+    "interaction.Pick"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

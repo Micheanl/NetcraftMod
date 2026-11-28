@@ -1,6 +1,9 @@
 package com.micheanl.netcraftmod.client;
 
 import com.micheanl.netcraftmod.Netcraft;
+import com.micheanl.netcraftmod.client.camera.View;
+import com.micheanl.netcraftmod.client.interaction.Cursor;
+import com.micheanl.netcraftmod.client.interaction.Reticle;
 import com.micheanl.netcraftmod.client.model.asset.ModelAsset;
 import com.micheanl.netcraftmod.client.model.asset.Models;
 import com.micheanl.netcraftmod.client.model.render.Instances;
@@ -27,6 +30,10 @@ public final class Client {
         modBus.addListener(Pipelines::register);
 
         var bus = NeoForge.EVENT_BUS;
+        View.register(bus);
+        bus.addListener(Cursor::tick);
+        bus.addListener(Cursor::scroll);
+        bus.addListener(new Reticle()::extract);
         bus.addListener(new Placement(MODELS, INSTANCES)::extract);
         bus.addListener(RENDERER::prepare);
         bus.addListener(RENDERER::solid);
