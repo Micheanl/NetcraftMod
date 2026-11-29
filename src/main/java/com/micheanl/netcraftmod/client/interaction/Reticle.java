@@ -1,6 +1,7 @@
 package com.micheanl.netcraftmod.client.interaction;
 
 import com.micheanl.netcraftmod.Netcraft;
+import com.micheanl.netcraftmod.client.gui.Backpack;
 import com.micheanl.netcraftmod.client.gui.Conversation;
 import com.micheanl.netcraftmod.client.gui.Hud;
 import com.micheanl.netcraftmod.mixin.gui.Pointer;
@@ -71,12 +72,15 @@ public final class Reticle {
     }
 
     public void screen(ScreenEvent.Render.Post event) {
-        if (!(event.getScreen() instanceof Conversation)) {
+        var screen = event.getScreen();
+        if (!(screen instanceof Conversation) && !(screen instanceof Backpack)) {
             return;
         }
         var minecraft = Minecraft.getInstance();
         var graphics = event.getGuiGraphics();
-        if (Hud.INSTANCE.covers(minecraft, graphics.guiWidth(), graphics.guiHeight(), event.getMouseX(), event.getMouseY())) {
+        boolean over = screen instanceof Backpack backpack ? backpack.covers(event.getMouseX(), event.getMouseY())
+                : Hud.INSTANCE.covers(minecraft, graphics.guiWidth(), graphics.guiHeight(), event.getMouseX(), event.getMouseY());
+        if (over) {
             graphics.requestCursor(nativePlus(minecraft));
         }
     }

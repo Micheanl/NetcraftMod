@@ -12,6 +12,7 @@
     "gui.Keyboard",
     "gui.Messages",
     "gui.Pointer",
+    "gui.Slots",
     "gui.Suggestions",
     "interaction.Mouse",
     "interaction.Pick",

@@ -32,5 +32,6 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-/logs
-/design
+logs/
+
+design/

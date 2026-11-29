@@ -203,7 +203,9 @@ final class Crafting {
         RecipeDisplayId selection = selected == null ? null : selected.entry().id();
         var items = new StackedItemContents();
         player.getInventory().fillStackedContents(items);
-        menu.fillStackedContents(items);
+        for (var slot : menu.getInputGridSlots()) {
+            items.accountSimpleStack(slot.getItem());
+        }
         var context = SlotDisplayContext.fromLevel(player.level());
         List<Choice> collected = new ArrayList<>();
         selected = null;

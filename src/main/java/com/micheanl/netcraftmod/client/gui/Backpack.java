@@ -101,6 +101,7 @@ public final class Backpack extends AbstractContainerScreen<InventoryMenu> {
             drawDialog(graphics);
         }
         pose.popMatrix();
+        profile.drawInput(graphics, mouseX, mouseY, delta);
     }
 
     private void drawPack(GuiGraphicsExtractor graphics, int x, int y) {
@@ -285,6 +286,19 @@ public final class Backpack extends AbstractContainerScreen<InventoryMenu> {
             }
             return true;
         }
+        if (profile.editing()) {
+            if (profile.fieldClicked(event, doubleClick)) {
+                setDragging(true);
+                return true;
+            }
+            if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+                profile.click(this, minecraft, x, y);
+                if (!profile.editing()) {
+                    setFocused(null);
+                }
+            }
+            return true;
+        }
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             if (BagLayout.CLOSE.contains(x, y)) {
                 if (!profile.back()) {
@@ -403,10 +417,14 @@ public final class Backpack extends AbstractContainerScreen<InventoryMenu> {
                 dialog = null;
             } else {
                 profile.back();
+                setFocused(null);
             }
             return true;
         }
         if (profile.key(event)) {
+            if (!profile.editing()) {
+                setFocused(null);
+            }
             return true;
         }
         return super.keyPressed(event);
@@ -417,6 +435,15 @@ public final class Backpack extends AbstractContainerScreen<InventoryMenu> {
         int x = layout.localX(screenX), y = layout.localY(screenY);
         return !BagLayout.BODY.contains(x, y) && !BagLayout.TITLE.contains(x, y) && !BagLayout.SHOP.contains(x, y)
                 && !(x >= 1114 && x < 1221 && y >= 121 && y < 571);
+    }
+
+    public boolean covers(double x, double y) {
+        return layout != null && (dialog != null || !hasClickedOutside(x, y, leftPos, topPos)
+                || BagLayout.CLOSE.contains(layout.localX(x), layout.localY(y)));
+    }
+
+    BagLayout layout() {
+        return layout;
     }
 
     @Override

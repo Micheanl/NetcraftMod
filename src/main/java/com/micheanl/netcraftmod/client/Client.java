@@ -2,6 +2,7 @@ package com.micheanl.netcraftmod.client;
 
 import com.micheanl.netcraftmod.Netcraft;
 import com.micheanl.netcraftmod.client.camera.View;
+import com.micheanl.netcraftmod.client.gui.Backpack;
 import com.micheanl.netcraftmod.client.gui.Chat;
 import com.micheanl.netcraftmod.client.gui.Hud;
 import com.micheanl.netcraftmod.client.gui.Looks;
@@ -46,6 +47,7 @@ public final class Client {
         bus.addListener(hud::extract);
         bus.addListener(hud::click);
         bus.addListener(hud::key);
+        bus.addListener(Backpack::replace);
         bus.addListener(Chat.INSTANCE::extract);
         bus.addListener(Chat.INSTANCE::scroll);
         bus.addListener(Cursor::tick);
