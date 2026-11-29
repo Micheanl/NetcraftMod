@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="DefaultWindow" name="progress_contain">
+            <Property name="Area" value="{{0.2,0},{0.11,0},{1,0},{0.81,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="DefaultWindow" name="statue_mask_contain">
+            <Property name="Area" value="{{0.2,0},{0.11,0},{1,0},{0.81,0}}" />
+            <Property name="Visible" value="false" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+
+        <Window type="DefaultWindow" name="small_progress_contain">
+            <Property name="Area" value="{{0.2,0},{0.1,0},{0.75,0},{0.74,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="DefaultWindow" name="small_statue_mask_contain">
+            <Property name="Area" value="{{0.2,0},{0.1,0},{0.75,0},{0.74,0}}" />
+            <Property name="Visible" value="false" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+
+        <Window type="YYCommon/Label" name="text_lab" >
+            <Property name="Area" value="{{0.2,0},{0,0},{0.95,0},{1,0}}" />
+            <Property name="Font" value="yyworld-15" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="TextColour" value="FFFFFFFF" />
+            <Property name="TextShadowColour" value="FF333333" /> 
+            <Property name="VertFormatting" value="CentreAligned" />
+            <Property name="HorzFormatting" value="RightAligned" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="icon">
+            <Property name="Position" value="{{0.08,0},{0.08,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+    </Window>
+</GUILayout>

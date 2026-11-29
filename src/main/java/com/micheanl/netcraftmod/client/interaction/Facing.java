@@ -4,6 +4,7 @@ import com.micheanl.netcraftmod.client.camera.View;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec2;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
@@ -18,7 +19,7 @@ public final class Facing {
     public static void tick(ClientTickEvent.Pre event) {
         var minecraft = Minecraft.getInstance();
         var player = minecraft.player;
-        if (player == null || !View.active() || WalkActive() || minecraft.getCameraEntity() != player
+        if (player == null || !View.active() || ActionLock.locked(player) || minecraft.getCameraEntity() != player
                 || player.isSpectator() || player.isPassenger() || player.isFallFlying() || aims(minecraft, player)) {
             return;
         }
@@ -34,7 +35,7 @@ public final class Facing {
         if (player.isUsingItem() || player.getCurrentSwing() != null || minecraft.options.keyUse.isDown()) {
             return true;
         }
-        boolean target = minecraft.hitResult != null && minecraft.hitResult.getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+        boolean target = minecraft.hitResult != null && minecraft.hitResult.getType() != HitResult.Type.MISS;
         return minecraft.options.keyAttack.isDown() && target;
     }
 

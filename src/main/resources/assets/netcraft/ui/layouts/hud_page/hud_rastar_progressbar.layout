@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/StaticImage" name="icon">
+            <Property name="Position" value="{{0,0},{0.5,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Image" value="YYCommonImages/rastar_var_icon" />
+        </Window>
+        <Window type="DefaultWindow" name="progress_contain">
+            <Property name="Area" value="{{0.275,0},{0.155,0},{0.984,0},{0.810,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+    </Window>
+</GUILayout>

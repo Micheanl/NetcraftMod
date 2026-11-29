@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_arena_ob_bg" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+
+        <Window type="DefaultWindow" name="score_info_bg" >
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Area" value="{{0.326,0},{0.000,0},{0.673,0},{0.106,0}}" />
+            <Window type="YYCommon/StaticImage">
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYHudImages/score_bg" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="blue_crystal">
+                <Property name="Area" value="{{0.290,0},{0.063,0},{0.341,0},{0.425,0}}" />
+                <Property name="Image" value="YYHudImages/light_crystal_ob" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="yellow_crystal">
+                <Property name="Area" value="{{0.657,0},{0.063,0},{0.708,0},{0.425,0}}" />
+                <Property name="Image" value="YYHudImages/dark_crystal_ob" />
+            </Window>
+            <Window type="YYCommon/Label2" name="bule_name" >
+                <Property name="Area" value="{{0.033,0},{0.063,0},{0.280,0},{0.374,0}}" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="Text" value="测试测试测试" />
+                <Property name="TextColour" value="ff00B0F0" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="yellow_name" >
+                <Property name="Area" value="{{0.713,0},{0.063,0},{0.957,0},{0.374,0}}" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="Text" value="测试测试测试" />
+                <Property name="TextColour" value="fffaca52" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="bule_kill_cnt" >
+                <Property name="Area" value="{{0.389,0},{0.065,0},{0.463,0},{0.386,0}}" />
+                <Property name="Font" value="yyworld-15" />
+                <Property name="Text" value="20" />
+                <Property name="TextColour" value="ff00b5f0" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="yellow_kill_cnt" >
+                <Property name="Area" value="{{0.544,0},{0.065,0},{0.607,0},{0.386,0}}" />
+                <Property name="Font" value="yyworld-15" />
+                <Property name="Text" value="20" />
+                <Property name="TextColour" value="fffaca52" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="time_lab" >
+                <Property name="Area" value="{{0.441,0},{0.648,0},{0.560,0},{0.826,0}}" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="Text" value="03:44" />
+                <Property name="TextColour" value="ffeeeeee" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="InventoryReceiverNew" name="bule_receiver" >
+                <Property name="Area" value="{{0.367,0},{0.497,0},{0.702,0},{0.764,0}}" />
+                <Property name="ClippedByParent" value="false" />
+            </Window>
+            <Window type="InventoryReceiverNew" name="yellow_receiver" >
+                <Property name="Area" value="{{0.629,0},{0.497,0},{0.957,0},{0.764,0}}" />
+                <Property name="ClippedByParent" value="false" />
+            </Window>
+        </Window>
+
+        <Window type="DefaultWindow" name="btn_group" >
+            <Property name="Area" value="{{0.000,0},{0.000,0},{1.000,0},{0.063,0}}" />
+            <Window type="YYCommon/ImgButton2" name="btn_view" >
+                <Property name="Area" value="{{0.011,0},{0.168,0},{0.035,0},{0.860,0}}" />
+                <Property name="Image" value="YYHudImages/view_btn" />
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_score" >
+                <Property name="Area" value="{{0.042,0},{0.216,0},{0.065,0},{0.842,0}}" />
+                <Property name="Image" value="YYHudImages/score_btn" />
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_map" >
+               <Property name="Area" value="{{0.072,0},{0.197,0},{0.095,0},{0.841,0}}" />
+                <Property name="Image" value="YYHudImages/arena_ob_map" />
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_exit" >
+               <Property name="Area" value="{{0.966,0},{0.187,0},{0.990,0},{0.849,0}}" />
+                <Property name="Image" value="YYHudImages/exit_btn" />
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/HudBtnsViewBg" name="btn_group_popup" >
+            <Property name="Area" value="{{0.011,0},{0.065,0},{0.158,0},{0.397,0}}" />
+            <Property name="Visible" value="false" />
+            <Window type="InventoryReceiverNew" name="btn_receiver" >
+                <Property name="Area" value="{{0.036,0},{0.030,0},{0.955,0},{0.756,0}}" />
+            </Window>
+            <Window type="YYCommon/Label2">
+                <Property name="Area" value="{{0.034,0},{0.781,0},{0.848,0},{0.857,0}}" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="Text" value="视距调节：" />
+                <Property name="TextColour" value="ffbb885b" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="LeftAligned" />
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_view_sub" >
+                <Property name="Area" value="{{0.042,0},{0.880,0},{0.154,0},{0.945,0}}" />
+                <Property name="Image" value="YYHudImages/view_sub" />
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_view_add" >
+                <Property name="Area" value="{{0.843,0},{0.880,0},{0.941,0},{0.945,0}}" />
+                <Property name="Image" value="YYHudImages/view_add" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="view_progress">
+                <Property name="Area" value="{{0.161,0},{0.880,0},{0.835,0},{0.935,0}}" />
+                <Property name="Image" value="YYHudImages/view_porg" />
+                <Window type="YYCommon/StaticImage" name="view_progress_btn">
+                    <Property name="Area" value="{{0.000,0},{0.000,0},{0.188,0},{1.000,0}}" />
+                    <Property name="Image" value="YYHudImages/view_ctr" />
+                    <Property name="ClippedByParent" value="false" />
+                </Window>
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/NewHudAreanBg" name="res_bg" >
+            <Property name="Area" value="{{0.882,0},{0.412,0},{1.0,0},{0.527,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/Label2" name="res" >
+                <Property name="Area" value="{{0.02,0},{0,10},{1,0},{1,0}}" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="LineSpace" value="5" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="ClippedByParent" value="false" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+        </Window>
+        <Window type="InventoryReceiverNew" name="player_blue_info_group">
+            <Property name="Area" value="{{0.000,0},{0.817,0},{0.450,0},{1.000,0}}" />
+        </Window>
+        <Window type="InventoryReceiverNew" name="player_yellow_info_group">
+            <Property name="Area" value="{{0.550,0},{0.817,0},{1.000,0},{1.000,0}}" />
+        </Window>
+        <Window type="YYCommon/Label2" name="model_info">
+            <Property name="Area" value="{{0.450,0},{0.874,0},{0.550,0},{0.998,0}}" />
+            <Property name="Font" value="yyworld-12" />
+            <Property name="Text" value="当前跟随:[enter]测试测试测试" />
+            <Property name="TextColour" value="fffcfdfd" />
+            <Property name="VertFormatting" value="CentreAligned" />
+            <Property name="HorzFormatting" value="CentreAligned" />
+        </Window>
+    </Window>
+</GUILayout>

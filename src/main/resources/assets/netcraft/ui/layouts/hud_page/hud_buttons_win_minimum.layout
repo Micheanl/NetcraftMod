@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="buttons_bg" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+		<Window type="DefaultWindow" name="chat_bg" >
+            <Property name="Area" value="{{0,3},{1,-103},{0,63},{1,-43}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="chat_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_chat_hover" />
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="F3" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="backpack_bg" >
+			<Property name="Area" value="{{1,-183},{1,-126},{1,-123},{1,-66}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="backpack_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/backbag_hover" />
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="B" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="friend_bg" >
+			<Property name="Area" value="{{1,-123},{1,-126},{1,-63},{1,-66}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="friend_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/main_friend_hover" />
+				<Window type="YYCommon/ImageWithText" name="tip_count" >
+					<Property name="Area" value="{{0.4,0},{-0.1,0},{0.9,0},{0.2,0}}" />
+					<Property name="Visible" value="true" /> 
+					<Property name="Text" value="9" />
+					<Property name="ClippedByParent" value="false" />
+					<Property name="Image" value="YYCommonImages/info_pop1" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="Font" value="yyworld-11" />
+				</Window>
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="J" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+        <Window type="DefaultWindow" name="land_bg" >
+			<Property name="Area" value="{{1,-63},{1,-126},{1,-3},{1,-66}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="land_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/main_land_hover" />
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="L" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="action_ani_bg" >
+			<Property name="Area" value="{{1,-183},{1,-66},{1,-123},{1,-6}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="action_ani_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_action_hover" />
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="K" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="shop_bg" >
+			<Property name="Area" value="{{1,-123},{1,-66},{1,-63},{1,-6}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="shop_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_mall_hover" />
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="P" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="setting_bg" >
+            <Property name="Area" value="{{1,-63},{1,-66},{1,-3},{1,-6}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="setting_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />/>
+                <Property name="Image" value="YYHudImages/main_setting_hover" />
+            </Window>
+			<Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.4,0},{0.6,0},{1,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="ESC" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+				</Window>
+			</Window>
+		</Window>
+		<Window type="DefaultWindow" name="achieve_bg" >
+			<Property name="Area" value="{{1,-63},{1,-186},{1,-3},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="btn_achievement" >
+				<Property name="ClippedByParent" value="false" />
+				<Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+				<Property name="Image" value="YYHudImages/hud_achievement_hover" />
+				<Window type="YYCommon/ImageWithText" name="tip_count" >
+					<Property name="Area" value="{{0.4,0},{-0.1,0},{0.9,0},{0.2,0}}" />
+					<Property name="Visible" value="true" /> 
+					<Property name="Text" value="9" />
+					<Property name="ClippedByParent" value="false" />
+					<Property name="Image" value="YYCommonImages/info_pop1" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="Font" value="yyworld-11" />
+				</Window>
+			</Window>
+			<Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="N" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="task_bg" >
+			<Property name="Area" value="{{1,-63},{1,-186},{1,-3},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="btn_achievement" >
+				<Property name="ClippedByParent" value="false" />
+				<Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+				<Property name="Image" value="YYHudImages/hud_achievement_hover" />
+				<Window type="YYCommon/ImageWithText" name="tip_count" >
+					<Property name="Area" value="{{0.4,0},{-0.1,0},{0.9,0},{0.2,0}}" />
+					<Property name="Visible" value="true" /> 
+					<Property name="Text" value="9" />
+					<Property name="ClippedByParent" value="false" />
+					<Property name="Image" value="YYCommonImages/info_pop1" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="Font" value="yyworld-11" />
+				</Window>
+			</Window>
+			<Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="Y" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+				</Window>
+			</Window>
+        </Window>
+		<Window type="DefaultWindow" name="newbee_bg" >
+			<Property name="Area" value="{{1,-63},{1,-186},{1,-3},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="btn_newbee" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_newbee_hover" />
+				<Window type="YYCommon/StaticImage" name="anim" >
+                    <Property name="Area" value="{{0.2,0},{-1.4,0},{0.8,0},{-0.1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                   
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="Y" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+				</Window>
+			</Window>
+            <!-- 成就的提示 -->
+            <Window type="YYCommon/ImgButton2" name="un_reward_achieve" >
+                <Property name="Area" value="{{0.35,0},{0.08,0},{0.66,0},{0.30,0}}" />
+                <Property name="Visible" value="false" /> 
+                <Property name="Image" value="YYCommonImages/info_pop1" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Font" value="yyworld-11" />
+                <Property name="Text" value="1" />
+            </Window>
+        </Window>
+		<Window type="DefaultWindow" name="help_bg" >
+			<Property name="Area" value="{{1,-123},{1,-186},{1,-63},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="help_btn" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/new_player_help_hover" />
+            </Window>
+			<Window type="YYCommon/Label" name="btn_text" >
+				<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+				<Property name="Font" value="yyworld-11" />
+				<Property name="Text" value="M" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Property name="TextColour" value="FFFFFFFF" />
+				<Property name="AlwaysOnTop" value="true" />
+				<Property name="TextShadowColour" value="FF000000" />
+				<Property name="MousePassThroughEnabled" value="true" />
+				<Property name="VertFormatting" value="CentreAligned" />
+			</Window>
+		</Window>
+		<!-- 随机生成推荐 -->
+		<Window type="DefaultWindow" name="random_birth_bg" >
+			<Property name="Area" value="{{1,-183},{1,-186},{1,-123},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+			<Window type ="YYCommon/WelfareImpyBg" name="imply_tips">
+				<Property name="Area" value="{{-2,0},{0.2,0},{0.2,0},{0.8,0}}" />
+				<Property name="ClippedByParent" value = "false"/>
+				<Window type="YYCommon/Label2" name="imply_tips" >
+					<Property name="Area" value="{{0.0,0},{0.0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-14" />
+					<Property name="Text" value="有问题点我" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="HorzFormatting" value="CentreAligned" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFB8702A" />
+				</Window>
+			</Window>
+			<Window type="YYCommon/ImgButton2" name="btn_random_birth" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_random_birth" />
+            </Window>
+			<Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.4,0},{0.6,0},{1,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="H" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+				</Window>
+			</Window>
+		</Window>
+		<Window type="DefaultWindow" name="match_bg" >
+			<Property name="Area" value="{{1,-183},{1,-186},{1,-123},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="btn_match" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_arena_match_normal" />
+            </Window>
+			<Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.4,0},{0.6,0},{1,0},{1,0}}" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="O" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+				</Window>
+			</Window>
+		</Window>
+		<Window type="DefaultWindow" name="btn_arena_bg" >
+			<Property name="Area" value="{{1,-123},{1,-186},{1,-63},{1,-126}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Window type="YYCommon/ImgButton2" name="btn_arena" >
+                <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                <Property name="Image" value="YYHudImages/hud_activity_hover" />
+				<Window type="YYCommon/Label" name="txt_state" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="TextColour" value="FFF59C33" /> 
+                    <Property name="TextShadowColour" value="FF232323" /> 
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Text" value="匹配中" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Visible" value="false" />
+                </Window>
+                <Window type="YYCommon/Label" name="txt_award" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="TextColour" value="FFF59C33" /> 
+                    <Property name="TextShadowColour" value="FF232323" /> 
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Text" value="待领奖" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Visible" value="false" />
+                </Window>
+            </Window>
+			<Window type ="YYCommon/ShortCutBg" name="short_bg">
+				<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+				<Property name="Visible" value="false" />
+				<Window type="YYCommon/Label" name="btn_text" >
+					<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-11" />
+					<Property name="Text" value="T" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFFFFFFF" />
+					<Property name="AlwaysOnTop" value="true" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="TextShadowColour" value="FF000000" />
+					<Property name="MousePassThroughEnabled" value="true" />
+				</Window>
+			</Window>
+		</Window>
+		<Window type="DefaultWindow" name="email_bg" >
+			<Property name="Area" value="{{1,-171},{0.5,-30},{1,-3},{0.5,30}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+			<Property name="Visible" value="false"/>
+			<Window type="YYCommon/WelfareImpyBg">
+				<Property name="ClippedByParent" value="false"/>
+				<Property name="Area" value="{{0,-20},{0.2,0},{0.692,0},{0.8,0}}" />
+				<Property name="MousePassThroughEnabled" value="true" />
+				<Window type="YYCommon/Label2" name="email_remain" >
+					<Property name="Area" value="{{0.0,0},{0.0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-14" />
+					<Property name="Text" value="你有待处理邮件" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="HorzFormatting" value="CentreAligned" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFB8702A" />
+				</Window>
+			</Window>
+            <Window type="YYCommon/ImgButton2" name="email_btn" >
+				<Property name="Area" value="{{0.638,0},{0.08,0},{0.96,0},{0.92,0}}" />
+                <Property name="Image" value="YYHudImages/email_normal" />
+            </Window>
+		</Window>
+		<Window type="DefaultWindow" name="temp_task_bg" >
+            <Property name="Area" value="{{1,-200},{0.5,30},{1,-14},{0.5,90}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Visible" value="false"/> 
+            <Window type="YYCommon/WelfareImpyBg" name="txt_bg">
+                <Property name="Area" value="{{-0.2,0},{0.125,0},{0.7,0},{0.875,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+                <Window type="YYCommon/Label2" name="desc" >
+                    <Property name="Area" value="{{0.0,0},{0.0,0},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-14" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="TextColour" value="FFB8702A" />
+                </Window>
+            </Window>    
+            <Window type="YYCommon/ImgButton2" name="btn_task" >
+                <Property name="Area" value="{{0.73,0},{0,0},{0.98,0},{1,0}}" />
+                <Property name="Image" value="YYHudImages/hud_info_normal" />
+            </Window>
+        </Window>
+		<Window type="DefaultWindow" name="daily_task_bg" >
+			<Property name="Area" value="{{1,-230},{0.5,30},{1,-14},{0.5,90}}" />
+			<Property name="MousePassThroughEnabled" value="true" />
+			<Property name="Visible" value="false"/>
+			<Window type="YYCommon/WelfareImpyBg" name="txt_bg">
+				<Property name="Area" value="{{-0.2,0},{0.125,0},{0.7,0},{0.875,0}}" />
+				<Property name="MousePassThroughEnabled" value="true" />
+				<Property name="ClippedByParent" value="false" />
+				<Window type="YYCommon/Label2" name="desc" >
+					<Property name="Area" value="{{0.0,0},{0.0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-14" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="HorzFormatting" value="CentreAligned" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFB8702A" />
+					<Property name="Text" value="你有8钻石未领取！" />
+				</Window>
+			</Window>    
+			<Window type="YYCommon/ImgButton2" name="btn_task" >
+				<Property name="Area" value="{{0.73,0},{0.05,0},{0.98,0},{0.95,0}}" />
+				<Property name="Image" value="YYHudImages/hud_diamond_normal" />
+			</Window>
+		</Window>
+		<Window type="DefaultWindow" name="pvp_award_bg" >
+			<Property name="Area" value="{{1,-189},{0.5,-90},{1,-3},{0.5,-30}}" />
+			<Property name="MousePassThroughEnabled" value="true" />
+			<Property name="Visible" value="false"/>
+			<Window type="YYCommon/WelfareImpyBg">
+				<Property name="Area" value="{{0,0},{0.125,0},{0.7,0},{0.875,0}}" />
+				<Property name="MousePassThroughEnabled" value="true" />
+				<Window type="YYCommon/Label2" name="email_remain" >
+					<Property name="Area" value="{{0.0,0},{0.0,0},{1,0},{1,0}}" />
+					<Property name="Font" value="yyworld-14" />
+					<Property name="Text" value="你有待领取奖励" />
+					<Property name="VertFormatting" value="CentreAligned" />
+					<Property name="HorzFormatting" value="CentreAligned" />
+					<Property name="MaxSize" value="{{1,0},{1,0}}" />
+					<Property name="TextColour" value="FFB8702A" />
+				</Window>
+			</Window>    
+			<Window type="YYCommon/ImgButton2" name="btn" >
+				<Property name="Area" value="{{0.68,0},{0,0},{0.98,0},{1,0}}" />
+				<Property name="Image" value="YYHudImages/arena_award_normal" />
+			</Window>
+         </Window>
+		 <Window type="YYCommon/ImgButton2" name="btn_exit_pve" >
+			<Property name="Area" value="{{1,-63},{0.5,-90},{1,-3},{0.5,-30}}" />
+            <Property name="Image" value="YYHudImages/hud_exit_pve_normal" />
+         </Window>
+		<Window type ="DefaultWindow" name="horse_state_bar">
+			<Property name="Area" value ="{{0,15},{0,30},{0,280},{0,115}}"/>
+			<Window type ="YYCommon/StaticImage" name = "state_bg">
+				<Property name="Area" value="{{0,0},{0.083,0},{1,0},{1,0}}"/>
+				<Property name="Image" value = "YYHudImages/head_info_bg"/>
+				<Window type = "YYCommon/Label2" name = "horse_name">
+					<Property name="Area" value="{{0.326,0},{0.127,0},{1,0},{0.5,0}}"/>
+					<Property name="Font" value="yyworld-11"/>
+					<Property name="TextColour" value="ffffffff"/>
+				</Window>
+				<Window type="YYCommon/StaticImage">
+					<Property name="Area" value ="{{0.326,0},{0.55,0},{0.422,0},{0.87,0}}"/>
+					<Property name="Image" value="YYHudImages/horse_leg_full"/>
+				</Window>
+				<Window type = "YYCommon/Label2" name = "hunger_text">
+					<Property name="Area" value="{{0.44,0},{0.55,0},{0.99,0},{0.88,0}}"/>
+					<Property name="Font" value="yyworld-11"/>
+					<Property name="TextColour" value="fffe9500"/>
+				</Window>
+			</Window>
+			<Window type = "YYCommon/StaticImage" name="head">
+				<Property name="Image" value = "YYHudImages/horse_icon"/>
+				<Property name ="Area" value="{{0,0},{0,0},{0.26,0},{0.9,0}}"/>
+			</Window>
+		</Window>
+		<Window type="DefaultWindow" name="horse_group" >
+			<Property name="Area" value="{{0,15},{0,120},{0,205},{0,180}}" />
+			<Property name="MousePassThroughEnabled" value="true" />
+			<Property name="AlwaysOnTop" value="true" />
+			<Property name="Visible" value="false" />
+
+            <Window type="DefaultWindow" name="hire_group" >	
+				<Property name="Area" value="{{0,0},{0,0},{0.32,0},{1,0}}" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />				
+                <Window type="YYCommon/ImgButton2" name="btn_hire_horse_on" >
+                    <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hire_horse_normal" />                 
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_hire_horse_off" >
+                    <Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_horse_off_normal" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="time_bg" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Position" value="{{0,0},{0,0}}" />
+                    <Property name="Size" value="{{1,0},{0.4,0}}" />
+                    <Property name="Image" value="YYCommonImages/mask_m" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="time" >
+                    <Property name="Position" value="{{-1.2,0},{0,0}}" />
+                    <Property name="Size" value="{{1.62,0},{0.4,0}}" />
+                    <Property name="TextColour" value="FFafe551" /> 
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Font" value="yyworld-11" /> 
+                    <Property name="HorzFormatting" value="RightAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="hire" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Position" value="{{0.64,0},{-0.1,0}}" />
+                    <Property name="Size" value="{{0.36,0},{0.5,0}}" />
+                    <Property name="Image" value="YYHudImages/hire_icon" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+				<Window type ="YYCommon/ShortCutBg" name="short_bg">
+					<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+					<Window type="YYCommon/Label" name="btn_text" >
+						<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+						<Property name="Font" value="yyworld-11" />
+						<Property name="Text" value="\\" />
+						<Property name="MaxSize" value="{{1,0},{1,0}}" />
+						<Property name="TextColour" value="FFFFFFFF" />
+						<Property name="AlwaysOnTop" value="true" />
+						<Property name="VertFormatting" value="CentreAligned" />
+						<Property name="TextShadowColour" value="FF000000" />
+						<Property name="MousePassThroughEnabled" value="true" />
+					</Window>
+				</Window>
+            </Window>
+		
+			<Window type="DefaultWindow" name="btn_horse_show_bg" >
+				<Property name="Area" value="{{0.34,0},{0,0},{0.66,0},{1,0}}" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Window type="YYCommon/ImgButton2" name="btn_horse_show" >
+					<Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+					<Property name="ClippedByParent" value="false" />
+					<Property name="Image" value="YYHudImages/hud_horse_show_normal" />
+				</Window>
+				<Window type ="YYCommon/ShortCutBg" name="short_bg">
+					<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+					<Window type="YYCommon/Label" name="btn_text" >
+						<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+						<Property name="Font" value="yyworld-11" />
+						<Property name="Text" value="[" />
+						<Property name="MaxSize" value="{{1,0},{1,0}}" />
+						<Property name="TextColour" value="FFFFFFFF" />
+						<Property name="AlwaysOnTop" value="true" />
+						<Property name="VertFormatting" value="CentreAligned" />
+						<Property name="TextShadowColour" value="FF000000" />
+						<Property name="MousePassThroughEnabled" value="true" />
+					</Window>
+				</Window>
+			</Window>
+			<Window type="DefaultWindow" name="btn_horse_on_off_bg" >
+				<Property name="Area" value="{{0.67,0},{0,0},{0.99,0},{1,0}}" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Window type="YYCommon/ImgButton2" name="btn_horse_off" >
+					<Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+					<Property name="ClippedByParent" value="false" />
+					<Property name="Image" value="YYHudImages/hud_horse_off_normal" />
+				</Window>
+				<Window type="YYCommon/ImgButton2" name="btn_horse_on" >
+					<Property name="Area" value="{{0,0},{0,0},{0.9,0},{0.88,0}}" />
+					<Property name="Image" value="YYHudImages/hud_horse_on_normal" />
+				</Window>
+				<Window type ="YYCommon/ShortCutBg" name="short_bg">
+					<Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+					<Window type="YYCommon/Label" name="btn_text" >
+						<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+						<Property name="Font" value="yyworld-11" />
+						<Property name="Text" value="]" />
+						<Property name="MaxSize" value="{{1,0},{1,0}}" />
+						<Property name="TextColour" value="FFFFFFFF" />
+						<Property name="AlwaysOnTop" value="true" />
+						<Property name="VertFormatting" value="CentreAligned" />
+						<Property name="TextShadowColour" value="FF000000" />
+						<Property name="MousePassThroughEnabled" value="true" />
+					</Window>
+				</Window>
+			</Window>
+		</Window>
+        <Window type="YYCommon/StaticImage" name="main_target" >
+			<Property name="Area" value="{{1,-444},{0,10},{1,-430},{0,20}}" />
+            <Property name="Image" value="YYCommonImages/main_target" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+    </Window>
+</GUILayout>

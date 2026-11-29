@@ -8,6 +8,7 @@ import java.io.DataInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -169,7 +170,7 @@ final class AnimationBundle {
         }
         byte[] bytes = new byte[length];
         input.readFully(bytes);
-        String name = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
+        String name = new String(bytes, StandardCharsets.UTF_8);
         if (name.isBlank() || name.indexOf('/') < 0 && name.contains("\\")) {
             throw new IOException("Invalid animation bundle name " + name + " in " + id);
         }

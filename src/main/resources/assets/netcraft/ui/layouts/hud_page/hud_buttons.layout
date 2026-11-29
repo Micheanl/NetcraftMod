@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="buttons_bg" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/ImgButton2" name="btn_show" >
+            <Property name="Position" value="{{0.92,0},{0.03,0}}" />
+            <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+            <Property name="Image" value="YYHudImages/hud_visible_normal" />
+        </Window>
+        <Window type="YYCommon/ImgButton2" name="btn_skip_camera" >
+            <Property name="Position" value="{{0.92,0},{0.03,0}}" />
+            <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+            <Property name="Image" value="YYHudImages/camera_close" />
+            <Property name="Visible" value="false" />
+        </Window>
+        <Window type="YYCommon/YellowButton2" name="btn_cancel_nav" >
+            <Property name="Position" value="{{0,0},{0.4,0}}" />
+            <Property name="Size" value="{{0.09,0},{0.07,0}}" />
+            <Property name="Text" value="取消导航" />
+            <Property name="Visible" value="false" />
+            <Property name="Font" value="yyworld-16" />
+        </Window>
+        <Window type="DefaultWindow" name="all_btns" >
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/ImgButton2" name="btn_mall" >
+                <Property name="Position" value="{{0.92,0},{0.03,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_mall_normal" />
+                <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                    <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                    <Property name="Image" value="YYHudImages/hud_red_point" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_chat" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_chat_normal" />
+                <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                    <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                    <Property name="Image" value="YYHudImages/hud_red_point" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_notice" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_notice_btn" />
+                <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                    <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                    <Property name="Image" value="YYHudImages/hud_red_point" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+
+            <Window type="YYCommon/ImgButton2" name="btn_worldmap" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_map_btn" />
+            </Window>
+
+            <Window type="YYCommon/ImgButton2" name="btn_exit_pve" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_exit_pve_normal" />
+            </Window>
+
+            <Window type="DefaultWindow" name="temp_task_bg" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+                <Property name="Visible" value="false"/>  
+
+                <Window type="DefaultWindow" name="back_ani" >
+                    <Property name="Area" value="{{-0.3,0},{-0.3,0},{1.3,0},{1.3,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Window type="YYCommon/StaticImage" name="effect1" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Image" value="YYHudImages/hud_btn_effect_2" />
+                        <Property name="ClippedByParent" value="false" />
+                    </Window>
+                    <Window type="YYCommon/StaticImage" name="effect2" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Image" value="YYHudImages/hud_btn_effect_3" />
+                        <Property name="ClippedByParent" value="false" />
+                    </Window>
+                </Window>
+
+                <Window type="YYCommon/ImgButton2" name="temp_task_btn" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_info_normal" />
+                </Window>
+
+                <Window type="YYCommon/StaticImage" name="front_ani" >
+                    <Property name="Area" value="{{-0.2,0},{-0.2,0},{1.2,0},{1.2,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Image" value="YYHudImages/hud_btn_effect_1" />
+                </Window>
+
+            </Window>
+
+            <Window type="YYCommon/ImgButton2" name="daily_task_bg" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_diamond_normal" />
+                <Property name="Visible" value="false"/>  
+                <Window type="YYCommon/StaticImageNoGray">
+                    <Property name="Area" value="{{0.000,0},{0.630,0},{1.000,0},{1.000,0}}" />
+                    <Property name="Image" value="YYCommonImages/unreceived" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+
+            <Window type="DefaultWindow" name="pvp_award_bg" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+                <Property name="Visible" value="false"/>  
+
+                <Window type="DefaultWindow" name="back_ani" >
+                    <Property name="Area" value="{{-0.3,0},{-0.3,0},{1.3,0},{1.3,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Window type="YYCommon/StaticImage" name="effect1" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Image" value="YYHudImages/hud_btn_effect_2" />
+                        <Property name="ClippedByParent" value="false" />
+                    </Window>
+                    <Window type="YYCommon/StaticImage" name="effect2" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Image" value="YYHudImages/hud_btn_effect_3" />
+                        <Property name="ClippedByParent" value="false" />
+                    </Window>
+                </Window>
+
+                <Window type="YYCommon/ImgButton2" name="pvp_award_btn" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="false" />
+                    <Property name="Image" value="YYHudImages/arena_award_normal" />
+                </Window>
+
+                <Window type="YYCommon/StaticImage" name="front_ani" >
+                    <Property name="Area" value="{{-0.2,0},{-0.2,0},{1.2,0},{1.2,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Image" value="YYHudImages/hud_btn_effect_1" />
+                </Window>
+
+            </Window>
+
+            <Window type="DefaultWindow" name="change_equip_group" >
+                <Property name="Position" value="{{0.80,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/ImgButton" name="btn_equip" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="NormalImage" value="YYCommonImages/change_equip_normal" />
+                    <Property name="HoverImage" value="YYCommonImages/change_equip_normal" />
+                    <Property name="PushedImage" value="YYCommonImages/change_equip_pressed" />
+                    <Property name="DisabledImage" value="YYCommonImages/change_equip_pressed" />
+                </Window>
+                <Window type="YYCommon/ToastCommonBG" name="equip_bg" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Area" value="{{-3.5,0},{-0.1,0},{1.1,0},{1.1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="false" />
+                </Window>
+                <Window type="DefaultWindow" name="btn_group" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Window type="YYCommon/ImgButton" name="btn_equip2" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="NormalImage" value="YYCommonImages/change_equip_normal" />
+                        <Property name="HoverImage" value="YYCommonImages/change_equip_normal" />
+                        <Property name="PushedImage" value="YYCommonImages/change_equip_pressed" />
+                        <Property name="DisabledImage" value="YYCommonImages/change_equip_pressed" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton" name="btn_formula_1" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-3,0},{0.1,0}}" />
+                        <Property name="Size" value="{{0.8,0},{0.8,0}}" />
+                        <Property name="NormalImage" value="YYCommonImages/equip_formula_1_n" />
+                        <Property name="HoverImage" value="YYCommonImages/equip_formula_1_n" />
+                        <Property name="PushedImage" value="YYCommonImages/equip_formula_1_s" />
+                        <Property name="DisabledImage" value="YYCommonImages/equip_formula_1_s" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton" name="btn_formula_2" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-2,0},{0.1,0}}" />
+                        <Property name="Size" value="{{0.8,0},{0.8,0}}" />
+                        <Property name="NormalImage" value="YYCommonImages/equip_formula_2_n" />
+                        <Property name="HoverImage" value="YYCommonImages/equip_formula_2_n" />
+                        <Property name="PushedImage" value="YYCommonImages/equip_formula_2_s" />
+                        <Property name="DisabledImage" value="YYCommonImages/equip_formula_2_s" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton" name="btn_formula_3" >
+                        <Property name="ClippedByParent" value="false" />
+                         <Property name="Position" value="{{-1,0},{0.1,0}}" />
+                        <Property name="Size" value="{{0.8,0},{0.8,0}}" />
+                        <Property name="NormalImage" value="YYCommonImages/equip_formula_3_n" />
+                        <Property name="HoverImage" value="YYCommonImages/equip_formula_3_n" />
+                        <Property name="PushedImage" value="YYCommonImages/equip_formula_3_s" />
+                        <Property name="DisabledImage" value="YYCommonImages/equip_formula_3_s" />
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="YYCommon/HudBosscopyBtn" name="hud_bosscopy_btn" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Window type="YYCommon/Label2" name="text_lab" >
+                    <Property name="Area" value="{{0.0,0},{0.0,10},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-16" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+
+            <Window type="YYCommon/ImgButton2" name="btn_newbee" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Visible" value="false" />
+                <Property name="Image" value="YYHudImages/hud_newbee_normal" />
+                <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                    <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                    <Property name="Image" value="YYHudImages/hud_red_point" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+
+            <Window type="YYCommon/ImgButton2" name="btn_match" >
+                <Property name="ClippedByParent" value="false" />
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_arena_match_normal" />
+            </Window>
+
+            <!-- 随机生成推荐 -->
+            <Window type="YYCommon/ImgButton2" name="btn_random_birth" >
+                <!-- <Property name="Visible" value="false" />  -->
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_random_birth" />
+            </Window>
+
+            <Window type="YYCommon/ImgButton2" name="btn_arena" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Visible" value="false" />
+                <Property name="Image" value="YYHudImages/hud_activity_normal" />
+                <Window type="YYCommon/Label" name="txt_state" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="TextColour" value="FFF59C33" /> 
+                    <Property name="TextShadowColour" value="FF232323" /> 
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label" name="txt_award" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="TextColour" value="FFF59C33" /> 
+                    <Property name="TextShadowColour" value="FF232323" /> 
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_pve_statistics" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/btn_pve_statistics" />
+                <Property name="Visible" value="true"/>  
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_land_belike" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_land_like_btn" />
+                <Property name="Visible" value="false"/>
+                <Window type="YYCommon/Label2" name="cnt" >
+                    <Property name="Area" value="{{0,0},{0.65,0},{1,0},{0.95,0}}" />
+                    <Property name="TextColour" value="FFFFFFFF" /> 
+                    <Property name="Font" value="yyworld-12" />
+                    <Property name="Text" value="999" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_land_buystall" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_stall_buy_btn" />
+                <Property name="Visible" value="false"/>  
+            </Window>
+            <Window type="YYCommon/ImgButton2" name="btn_land_collect" >
+                <Property name="Position" value="{{0.92,0},{0.19,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="Image" value="YYHudImages/hud_collect_btn" />
+                <Property name="Visible" value="false"/>  
+            </Window>
+            
+            <Window type="DefaultWindow" name="more_group" >
+                <Property name="Position" value="{{0.935,0},{0.02,0}}" />
+                <Property name="Size" value="{{0.053,0},{0.093,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/ImgButton2" name="btn_more" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYHudImages/hud_expand_normal" />
+                    <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                        <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_red_point" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+                <Window type="YYCommon/ToastCommonBG" name="more_bg" >
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Area" value="{{-5.7,0},{-0.1,0},{1.1,0},{1.1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="false" />
+                </Window>
+                <Window type="DefaultWindow" name="btn_group" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="btn_sub" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_sub_normal" />
+                    </Window>
+                    
+                    <Window type="YYCommon/ImgButton2" name="btn_setting" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-7.0,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_setting_normal" />
+                        <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                            <Property name="ClippedByParent" value="false" />
+                            <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                            <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                            <Property name="Image" value="YYHudImages/hud_red_point" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Visible" value="false" /> 
+                        </Window>
+                    </Window>
+                                        
+                    <Window type="YYCommon/ImgButton2" name="btn_achievement" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-4.2,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_achievement_normal" />
+                        <Window type="YYCommon/ImageWithText" name="tip_count" >
+                            <Property name="Area" value="{{0.6,0},{-0.1,0},{1.1,0},{0.2,0}}" />
+                            <Property name="Visible" value="true" /> 
+                            <Property name="Text" value="9" />
+                            <Property name="ClippedByParent" value="false" />
+                            <Property name="Image" value="YYCommonImages/info_pop1" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Font" value="yyworld-15" />
+                        </Window>
+                    </Window>
+
+                    <Window type="YYCommon/ImgButton2" name="btn_task" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-4.2,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_task_normal" />
+                        <Window type="YYCommon/ImageWithText" name="tip_count" >
+                            <Property name="Area" value="{{0.6,0},{-0.1,0},{1.1,0},{0.2,0}}" />
+                            <Property name="Visible" value="true" /> 
+                            <Property name="Text" value="9" />
+                            <Property name="ClippedByParent" value="false" />
+                            <Property name="Image" value="YYCommonImages/info_pop1" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Font" value="yyworld-15" />
+                        </Window>
+                    </Window>
+
+                    <Window type="YYCommon/ImgButton2" name="btn_friend" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-2.8,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_friend_normal" />
+                        <Window type="YYCommon/StaticImageNoGray" name="red_point" >
+                            <Property name="ClippedByParent" value="false" />
+                            <Property name="Position" value="{{0.75,0},{-0.15,0}}" />
+                            <Property name="Size" value="{{0.433,0},{0.433,0}}" />
+                            <Property name="Image" value="YYHudImages/hud_red_point" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Visible" value="false" /> 
+                        </Window>
+                        <Window type="YYCommon/ImageWithText" name="tip_count" >
+                            <Property name="Area" value="{{0.6,0},{-0.1,0},{1.1,0},{0.2,0}}" />
+                            <Property name="Visible" value="true" /> 
+                            <Property name="Text" value="9" />
+                            <Property name="ClippedByParent" value="false" />
+                            <Property name="Image" value="YYCommonImages/info_pop1" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Font" value="yyworld-15" />
+                        </Window>
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_land" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_land_normal" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_actionani" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_action_normal" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_arena" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_activity_normal" />
+                        <Window type="YYCommon/Label" name="txt_state" >
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="ClippedByParent" value="false" />
+                            <Property name="TextColour" value="FFF59C33" /> 
+                            <Property name="TextShadowColour" value="FF232323" /> 
+                            <Property name="HorzFormatting" value="CentreAligned" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_camera_model" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_enter_btn" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_pet_pvp" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_pet_pvp_btn" />
+                        <Property name="Visible" value="false"/>  
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="email_btn" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/email_noramal" />
+                        <Window type="YYCommon/StaticImageNoGray" name="redpint">
+                            <Property name="Area" value="{{0.080,0},{0.630,0},{0.935,0},{0.940,0}}" />
+                            <Property name="Image" value="YYCommonImages/new_mail" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_recommended" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_recommended_normal" />
+                        <Property name="Visible" value="false"/>  
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_elf" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_elf_btn" />
+                        <Property name="Visible" value="false"/>  
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_pet_pve" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{-1.4,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="Image" value="YYHudImages/hud_pet_pve_btn" />
+                        <Property name="Visible" value="false"/>  
+                    </Window>
+                </Window>
+            </Window>
+
+            <Window type="DefaultWindow" name="horse_group" >
+                <Property name="Position" value="{{0.62,0},{0.74,0}}" />
+                <Property name="Size" value="{{0.0423,0},{0.0747,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="AlwaysOnTop" value="true" />
+                <Property name="Visible" value="true" />
+
+                <Window type="DefaultWindow" name="hire_group" >
+                    <Property name="Position" value="{{-1.6,0},{0,0}}" />
+                    <Property name="Size" value="{{1,0},{1,0}}" />
+                    <Property name="Visible" value="false" />
+                    <Window type="YYCommon/ImgButton2" name="btn_hire_horse_on" >
+                        <Property name="Position" value="{{0,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Image" value="YYHudImages/hire_horse_normal" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_hire_horse_off" >
+                        <Property name="Position" value="{{0,0},{0,0}}" />
+                        <Property name="Size" value="{{1,0},{1,0}}" />
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Image" value="YYHudImages/hud_horse_off_normal" />
+                    </Window>
+                    <Window type="YYCommon/StaticImage" name="time_bg" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{0,0},{0.58,0}}" />
+                        <Property name="Size" value="{{1,0},{0.42,0}}" />
+                        <Property name="Image" value="YYCommonImages/mask_m" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                    <Window type="YYCommon/Label2" name="time" >
+                        <Property name="Position" value="{{-1,0},{0.48,0}}" />
+                        <Property name="Size" value="{{1.64,0},{0.6,0}}" />
+                        <Property name="TextColour" value="FFafe551" /> 
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Font" value="yyworld-15" /> 
+                        <Property name="HorzFormatting" value="RightAligned" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                    <Window type="YYCommon/StaticImage" name="hire" >
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="Position" value="{{0.65,0},{0.58,0}}" />
+                        <Property name="Size" value="{{0.379,0},{0.509,0}}" />
+                        <Property name="Image" value="YYHudImages/hire_icon" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+                
+                <Window type="YYCommon/ImgButton2" name="btn_horse_off" >
+                    <Property name="Visible" value="false" />
+                    <Property name="Position" value="{{-0.4,0},{0,0}}" />
+                    <Property name="Size" value="{{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_horse_off_normal" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_horse_on" >
+                    <Property name="Visible" value="false" />
+                    <Property name="Position" value="{{-0.4,0},{0,0}}" />
+                    <Property name="Size" value="{{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_horse_on_normal" />
+                </Window>
+
+                <Window type="YYCommon/ImgButton2" name="btn_horse_show" >
+                    <Property name="Position" value="{{0.8,0},{0,0}}" />
+                    <Property name="Size" value="{{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_horse_show_normal" />
+                </Window>
+
+                <Window type="YYCommon/ImgButton2" name="btn_show_pet" >
+                    <Property name="Position" value="{{2,0},{0,0}}" />
+                    <Property name="Size" value="{{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_pet_btn" />
+                </Window>
+                <Window type="DefaultWindow" name="horse_hunger_contain" >
+                    <Property name="Position" value="{{0.5,0},{0.15,0}}" />
+                    <Property name="Size" value="{{2.5,0},{0.8,0}}" /> 
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="ClippedByParent" value="false" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_horse_multi_on" >
+                    <Property name="Visible" value="false" />
+                    <Property name="Position" value="{{-0.4,0},{-1.1,0}}" />
+                    <Property name="Size" value="{{1,0},{1,0}}" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Property name="Image" value="YYHudImages/hud_horse_multi_on_normal" />
+                </Window>
+            </Window>
+        </Window>
+        <Window type="YYCommon/ToastCommonBG" name="vehicle_info" >
+            <Property name="Area" value="{{0.870,0},{0.456,0},{0.994,0},{0.576,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/Label2" name="prog" >
+                <Property name="Area" value="{{0.081,0},{0.1,0},{0.937,0},{0.366,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-12" /> 
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="航行进度:1/3" />
+            </Window>
+            <Window type="YYCommon/Label2" name="time" >
+                <Property name="Area" value="{{0.081,0},{0.366,0},{0.937,0},{0.632,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-12" /> 
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="远航时间:1/3" />
+            </Window>
+            <Window type="YYCommon/Label2" name="pos" >
+                <Property name="Area" value="{{0.081,0},{0.632,0},{0.937,0},{0.9,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-12" /> 
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="当前岛屿:" />
+            </Window>
+        </Window>
+        <Window type="YYCommon/ToastCommonBG" name="world_event_info" >
+            <Property name="Area" value="{{0.830,0},{0.436,0},{0.994,0},{0.606,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/Label2" name="name" >
+                <Property name="Area" value="{{0.041,0},{0.086,0},{0.619,0},{0.319,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-14" /> 
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="清扫怪物" />
+            </Window>
+            <Window type="YYCommon/StaticImage">
+                 <Property name="Area" value="{{0.619,0},{0.092,0},{0.73,0},{0.28,0}}" />
+                <Property name="Image" value="YYCommonImages/time_icon" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/Label2" name="time" >
+                <Property name="Area" value="{{0.75,0},{0.086,0},{0.95,0},{0.319,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-12" /> 
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="00:00" />
+            </Window>
+            <Window type="YYCommon/Label2" name="desc" >
+                <Property name="Area" value="{{0.041,0},{0.319,0},{0.95,0},{0.711,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-12" /> 
+                <Property name="HorzFormatting" value="WordWrapLeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="清扫怪物清扫怪物清扫怪物清扫怪物清扫" />
+            </Window>
+            <Window type="YYCommon/WroldEventProgress" name="progress" >
+                <Property name="Area" value="{{0.041,0},{0.641,0},{0.87,0},{0.77,0}}" />
+                <Property name="CurrentProgress" value="0.5" /> 
+            </Window>
+            <Window type="YYCommon/Label2" name="award" >
+                <Property name="Area" value="{{0.041,0},{0.78,0},{0.619,0},{0.99,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" /> 
+                <Property name="Font" value="yyworld-12" /> 
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Text" value="个人贡献:" />
+            </Window>
+
+             <Window type="YYCommon/StaticImage" name="award_icon">
+                <Property name="Position" value="{{0.4,0},{0.77,0}}" />
+                <Property name="Size" value="{{0,32},{0,32}}" />
+                <Property name="Image" value="YYCommonImages/award_medal_small" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>

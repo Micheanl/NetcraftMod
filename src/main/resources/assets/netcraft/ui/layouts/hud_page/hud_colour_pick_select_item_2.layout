@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_colour_pick_select_item_2">
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+       <Window type="YYCommon/SelectFrame2" name="select_frame" >
+            <Property name="Area" value="{{-0.07,0},{-0.07,0},{1.07,0},{1.07,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="ClippedByParent" value="false" />
+            <Property name="Visible" value="false" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="image">
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+    </Window>
+</GUILayout>

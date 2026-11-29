@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_astrolabe_card" >
+        <Property name="Area" value="{{0.5,-160},{1,-249},{0.5,160},{1,-140}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+    </Window>
+</GUILayout>

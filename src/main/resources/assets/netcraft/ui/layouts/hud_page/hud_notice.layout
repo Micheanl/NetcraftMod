@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 好友列表主界面  -->
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="notice_bg">
+		<Property name="Size" value="{{0,426},{0,42}}"/>
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/ToastCommonBG" name="main_bg">
+            <Property name="Area" value="{{0,0},{0,0},{1.0,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/StaticImage" name="chat_icon" >
+ 		        <Property name="Area" value="{{0,2},{0,13},{0,22},{0,28}}" />
+                <Property name="Image" value="YYCommonImages/notice" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/Label2" name="txt_notice" >
+                <Property name="Area" value="{{0,28},{0,0},{1,0},{1,0}}" />
+                <Property name="TextColour" value="FFED8F18" />
+                <Property name="Font" value="yyworld-14" />
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+	    </Window>
+    </Window>    
+</GUILayout>

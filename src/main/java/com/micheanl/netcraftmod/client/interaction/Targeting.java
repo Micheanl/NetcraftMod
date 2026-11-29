@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
 public final class Targeting {
+    private static final Matrix4f PROJECTION = new Matrix4f();
     private static HitResult hovered;
 
     private Targeting() {
@@ -42,7 +43,7 @@ public final class Targeting {
             return false;
         }
 
-        var ray = Sightline.through(camera.position(), camera.getViewRotationProjectionMatrix(new Matrix4f()), Cursor.position());
+        var ray = Sightline.through(camera.position(), camera.getViewRotationProjectionMatrix(PROJECTION), Cursor.position());
         if (ray == null) {
             hovered = null;
             return false;

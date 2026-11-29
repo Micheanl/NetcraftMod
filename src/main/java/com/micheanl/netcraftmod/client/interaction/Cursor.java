@@ -41,16 +41,16 @@ public final class Cursor {
         event.setCanceled(true);
     }
 
-    private static boolean controlled() {
+    public static boolean controlled() {
         return InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)
                 || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
     }
 
-    static Position position() {
+    public static Position position() {
         return position;
     }
 
-    record Position(double x, double y) {
+    public record Position(double x, double y) {
         static final Position CENTER = new Position(0.5, 0.5);
 
         Position move(double deltaX, double deltaY, int width, int height) {

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_pvp_status_bar" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+    
+        <Window type="YYCommon/StaticImage" name="blue_frame">
+			<Property name="Area" value="{{0.113,0},{0.211,0},{0.378,0},{0.579,0}}" />
+			<Property name="Image" value="YYHudImages/pvp_bar_b_frame" />
+            <Window type="YYCommon/StaticImage" name="blue_prog">
+                <Property name="Area" value="{{0.0,0},{0.03,0},{0.98,0},{0.95,0}}" />
+                <Property name="Image" value="YYHudImages/pvp_bar_b_bg" />
+            </Window>
+            <Window type="YYCommon/Label2" name="text" >
+                <Property name="Area" value="{{0.1,0},{0,0},{0.9,0},{1,0}}" />
+                <Property name="Font" value="yyworld-15" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="Text" value="100%" />
+            </Window>
+		</Window>
+
+        <Window type="YYCommon/StaticImage" name="yellow_frame">
+			<Property name="Area" value="{{0.632,0},{0.209,0},{0.892,0},{0.578,0}}" />
+			<Property name="Image" value="YYHudImages/pvp_bar_y_frame" />
+            <Window type="YYCommon/StaticImage" name="yellow_prog">
+                <Property name="Area" value="{{0.02,0},{0.03,0},{1,0},{0.95,0}}" />
+                <Property name="Image" value="YYHudImages/pvp_bar_y_bg" />
+            </Window>
+            <Window type="YYCommon/Label2" name="text" >
+                <Property name="Area" value="{{0.1,0},{0,0},{0.9,0},{1,0}}" />
+                <Property name="Font" value="yyworld-15" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="RightAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="Text" value="100%" />
+            </Window>
+		</Window>
+
+        <Window type="YYCommon/StaticImage" name="bg_frame">
+			<Property name="Area" value="{{0.105,0},{0.159,0},{0.900,0},{0.621,0}}" />
+			<Property name="Image" value="YYHudImages/pvp_bar_bg" />
+
+            <Window type="YYCommon/Label2" name="time" >
+                <Property name="Area" value="{{0.422,0},{0.157,0},{0.580,0},{0.851,0}}" />
+                <Property name="Font" value="yyworld-15" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="Text" value="00:00" />
+            </Window>
+
+            <Window type="YYCommon/Label2" name="blue_score" >
+                <Property name="Area" value="{{0.333,0},{0.190,0},{0.405,0},{0.829,0}}" />
+                <Property name="Font" value="yyworld-16" />
+                <Property name="TextColour" value="FF1585DE" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="Text" value="20" />
+            </Window>
+
+            <Window type="YYCommon/Label2" name="yellow_score" >
+                <Property name="Area" value="{{0.604,0},{0.190,0},{0.676,0},{0.829,0}}" />
+                <Property name="Font" value="yyworld-16" />
+                <Property name="TextColour" value="FFD08F1D" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="Text" value="20" />
+            </Window>
+
+		</Window>
+
+        <Window type="DefaultWindow" name="blue_crystal_group" >
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Window type="YYCommon/StaticImage" name="crystal_0">
+                <Property name="Area" value="{{0.023,0},{0.110,0},{0.094,0},{0.580,0}}" />
+                <Property name="Image" value="YYHudImages/light_crystal" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="crystal_1">
+                <Property name="Area" value="{{0.105,0},{0.678,0},{0.141,0},{0.946,0}}" />
+                <Property name="Image" value="YYHudImages/light_tower" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="crystal_2">
+                <Property name="Area" value="{{0.154,0},{0.678,0},{0.188,0},{0.946,0}}" />
+                <Property name="Image" value="YYHudImages/light_tower" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="crystal_3">
+                <Property name="Area" value="{{0.198,0},{0.678,0},{0.234,0},{0.946,0}}" />
+                <Property name="Image" value="YYHudImages/light_tower" />
+            </Window>
+        </Window>
+
+        <Window type="DefaultWindow" name="yellow_crystal_group" >
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Window type="YYCommon/StaticImage" name="crystal_0">
+                <Property name="Area" value="{{0.909,0},{0.109,0},{0.980,0},{0.571,0}}" />
+                <Property name="Image" value="YYHudImages/dark_crystal" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="crystal_1">
+                <Property name="Area" value="{{0.866,0},{0.678,0},{0.903,0},{0.946,0}}" />
+                <Property name="Image" value="YYHudImages/dark_tower" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="crystal_2">
+                <Property name="Area" value="{{0.818,0},{0.678,0},{0.853,0},{0.946,0}}" />
+                <Property name="Image" value="YYHudImages/dark_tower" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="crystal_3">
+                <Property name="Area" value="{{0.771,0},{0.678,0},{0.806,0},{0.946,0}}" />
+                <Property name="Image" value="YYHudImages/dark_tower" />
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>

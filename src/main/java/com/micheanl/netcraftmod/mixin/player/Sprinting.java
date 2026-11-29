@@ -16,6 +16,11 @@ abstract class Sprinting {
         Sprint.scan(Minecraft.getInstance(), (LocalPlayer) (Object) this);
     }
 
+    @Inject(method = "canStartSprinting", at = @At("HEAD"), cancellable = true)
+    private void doubleTapOnly(CallbackInfoReturnable<Boolean> callback) {
+        callback.setReturnValue(false);
+    }
+
     @Inject(method = "shouldStopRunSprinting", at = @At("HEAD"), cancellable = true)
     private void keepDirectionalSprint(CallbackInfoReturnable<Boolean> callback) {
         var player = (LocalPlayer) (Object) this;

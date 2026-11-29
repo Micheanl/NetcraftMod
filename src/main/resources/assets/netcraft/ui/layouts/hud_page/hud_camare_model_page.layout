@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_camare_model_page_root" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/StaticImage" name="result_panel_mask">
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Image" value="YYCommonImages/mask_m" />
+            <Property name="Visible" value="false" />
+        </Window>
+
+        
+
+
+
+
+        <Window type="DefaultWindow" name="hud_camare_model_page" >
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="DefaultWindow" name="cap_panel" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/ImgButton2" name="btn_close" >
+                    <Property name="Area" value="{{0.965,0},{0.009,0},{0.989,0},{0.053,0}}" />
+                    <Property name="Image" value="YYHudImages/exit_btn" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_cap" >
+                    <Property name="Area" value="{{0.965,0},{0.648,0},{0.989,0},{0.694,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_cap" />
+                    <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                        <Property name="Area" value="{{0.55,0},{0.6,0},{0.95,0},{1,0}}" />
+                        <Window type="YYCommon/Label" name="btn_text" >
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Font" value="yyworld-11" />
+                            <Property name="Text" value="c" />
+                            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                            <Property name="TextColour" value="FFFFFFFF" />
+                            <Property name="AlwaysOnTop" value="true" />
+                            <Property name="VertFormatting" value="CentreAligned" />
+                            <Property name="TextShadowColour" value="FF000000" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_reset" >
+                    <Property name="Area" value="{{0.965,0},{0.711,0},{0.989,0},{0.755,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_reset" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_other_player_status" >
+                    <Property name="Area" value="{{0.965,0},{0.765,0},{0.989,0},{0.807,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_hide_all" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_self_player_status" >
+                    <Property name="Area" value="{{0.965,0},{0.817,0},{0.989,0},{0.862,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_hide_self" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_action" >
+                    <Property name="Area" value="{{0.965,0},{0.871,0},{0.989,0},{0.917,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_action" />
+                </Window>
+
+                <Window type="DefaultWindow" name="fov_panel" >
+                    <Property name="Area" value="{{0.011,0},{0.271,0},{0.030,0},{0.714,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/ImgButton2" name="btn_add" >
+                        <Property name="Area" value="{{0.000,0},{0.000,0},{1.000,0},{0.094,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="btn_sub" >
+                        <Property name="Area" value="{{0.000,0},{0.904,0},{1.000,0},{1.000,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/SliderCameraModel" name="fovSlider" >
+                        <Property name="Area" value="{{0.000,0},{0.108,0},{1.000,0},{0.887,0}}" />
+                        <AutoWindow namePath="__auto_incbtn__" >
+                            <Property name="Visible" value="false" />
+                        </AutoWindow>
+                        <AutoWindow namePath="__auto_decbtn__" >
+                            <Property name="Visible" value="false" />
+                        </AutoWindow>
+                    </Window>
+                </Window>
+
+                <Window type="YYCommon/StaticImage">
+                    <Property name="Area" value="{{0.013,0},{0.956,0},{0.025,0},{0.982,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Image" value="YYHudImages/camera_fov_tips" />
+                </Window>
+
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.030,0},{0.956,0},{0.089,0},{0.982,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="Text" value="视距调节" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="LeftAligned" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                </Window>
+
+            </Window>
+            <Window type="YYCommon/Label2"  name="watermark">
+                <Property name="Area" value="{{0.288,0},{0.924,0},{0.978,0},{0.965,0}}" />
+                <Property name="Font" value="yyworld-15" />
+                <Property name="Text" value="" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="RightAligned" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="Visible" value="false" />
+            </Window>
+            <Window type="DefaultWindow" name="result_panel" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Visible" value="false" />
+                <Window type="YYCommon/ImgButton2" name="btn_close" >
+                    <Property name="Area" value="{{0.930,0},{0.066,0},{0.961,0},{0.123,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_close" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="btn_back" >
+                    <Property name="Area" value="{{0.930,0},{0.204,0},{0.961,0},{0.261,0}}" />
+                    <Property name="Image" value="YYHudImages/camera_recap" />
+                </Window>
+                <Window type="YYCommon/cameraModelresultBg" name="image_bg" >
+                    <Property name="Area" value="{{0.052,0},{0.071,0},{0.886,0},{0.929,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="image_reslut" >
+                    <Property name="Area" value="{{0.076,0},{0.115,0},{0.861,0},{0.900,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+
+                <Window type="InventoryReceiverNew" name="receiver" >
+                    <Property name="Area" value="{{0.926,0},{0.307,0},{0.967,0},{0.931,0}}" />
+                </Window>
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>
+
+

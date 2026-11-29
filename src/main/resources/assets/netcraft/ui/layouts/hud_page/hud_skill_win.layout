@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_skill_opt" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+		
+		<Window type="YYCommon/StaticImage" name="flyup_bg" >
+            <Property name="Position" value="{{0.5,305},{1,-140}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="false" />
+			<Window type="YYCommon/Button" name="fly_up_btn" >
+				<Property name="Position" value="{{0,0},{0,0}}" />
+				<Property name="Size" value="{{1,0},{1,0}}" />
+				<Property name="NormalImage" value="YYHudImages/fly_up" />
+				<Property name="HoverImage" value="YYHudImages/fly_up" />
+				<Property name="PushedImage" value="YYHudImages/fly_up_push" />
+				<Property name="Visible" value="false" />
+			</Window>
+
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                <Property name="Area" value="{{0.2,0},{0.7,0},{0.9,0},{1,0}}" />
+                <Property name="ClippedByParent" value = "false"/>
+                <Window type="YYCommon/Label" name="btn_text" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-11" />
+                    <Property name="Text" value="Space" />
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="AlwaysOnTop" value="true" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="TextShadowColour" value="FF000000" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+		</Window>
+		<Window type="YYCommon/StaticImage" name="flydown_bg" >
+             <Property name="Position" value="{{0.5,370},{1,-140}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="false" />
+			<Window type="YYCommon/Button" name="fly_down_btn" >
+				<Property name="Position" value="{{0,0},{0,0}}" />
+				<Property name="Size" value="{{1,0},{1,0}}" />
+				<Property name="NormalImage" value="YYHudImages/fly_down" />
+				<Property name="HoverImage" value="YYHudImages/fly_down" />
+				<Property name="PushedImage" value="YYHudImages/fly_down_push" />
+				<Property name="Visible" value="false" />
+			</Window>
+
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                <Property name="ClippedByParent" value = "false"/>
+                <Window type="YYCommon/Label" name="btn_text" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-11" />
+                    <Property name="Text" value="C" />
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="AlwaysOnTop" value="true" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="TextShadowColour" value="FF000000" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+		</Window>
+		
+		<Window type="DefaultWindow" name="item_use_notice">
+            <Property name="Area" value="{{0.405,0},{0.668,0},{0.595,0},{0.728,0}}"/>
+            <Property name="Visible" value = "false"/>
+			<Window type="YYCommon/Label">
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{0.57,0}}"/>
+                <Property name="Text" value="正在使用，松开取消"/>
+                <Property name="Font" value="yyworld-18"/>
+                <Property name="VertFormatting" value="TopAligned"/>
+                <Property name="HorzFormatting" value="CentreAligned"/>
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="TextShadowColour" value="FF000000" /> 
+            </Window>
+            <Window type="YYCommon/StaticImage" name="notice_animation">
+                <Property name="Area" value="{{0,0},{0.61,0},{1,0},{1,0}}"/>
+            </Window>
+        </Window>
+        <Window type="YYCommon/StaticImage" name="attack_normall" >
+            <Property name="Position" value="{{0.5,240},{1,-70}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="true" />
+            <Window type="YYCommon/StaticImage" name="icon" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYCommonImages/teleport_icon" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage" name="mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="cd_time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="Text" value="30s" />
+                    <Property name="TextColour" value="ffff9a2d" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+					<Property name="Area" value="{{0.6,0},{0.7,0},{0.9,0},{1,0}}" />
+					<Property name="ClippedByParent" value = "false"/>
+					<Window type="YYCommon/Label" name="btn_text" >
+						<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+						<Property name="Font" value="yyworld-11" />
+						<Property name="Text" value="Q" />
+						<Property name="MaxSize" value="{{1,0},{1,0}}" />
+						<Property name="TextColour" value="FFFFFFFF" />
+						<Property name="AlwaysOnTop" value="true" />
+						<Property name="VertFormatting" value="CentreAligned" />
+						<Property name="TextShadowColour" value="FF000000" />
+						<Property name="MousePassThroughEnabled" value="true" />
+					</Window>
+				</Window>
+            </Window>
+            <Window type="YYCommon/StaticImage" name="frame" >
+                <Property name="Area" value="{{-0.13,0},{-0.13,0},{1.13,0},{1.13,0}}" />
+                <Property name="Image" value="YYHudImages/hud_bullet_frame" />
+                <Property name="ClippedByParent" value="false" />
+                <Property name="MousePassThroughEnabled" value="true" />
+
+                <Window type="YYCommon/StaticImage" name="bullet" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Window type="DefaultWindow" name="bullet_full_effect" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Window type="YYCommon/StaticImage">
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Image" value="YYHudImages/hud_bullet_4" />
+                        </Window>
+                        <Window type="YYCommon/StaticImage">
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Image" value="YYHudImages/hud_bullet_full_light" />
+                        </Window>
+                        <Window type="YYCommon/StaticImage" name="star">
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Image" value="YYHudImages/hud_bullet_effect" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+                <Window type="DefaultWindow" name="heat" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="ClippedByParent" value="false" />
+                    <Window type="DefaultWindow" name="heat_full_effect" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="ClippedByParent" value="false" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Window type="YYCommon/StaticImage">
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                            <Property name="Image" value="YYHudImages/hud_gun_full_light" />
+                        </Window>
+                        <Window type="YYCommon/StaticImage" name="star">
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Image" value="YYHudImages/hud_gun_full_effect" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="YYCommon/StaticImage" name="brush_color" >
+                <Property name="Area" value="{{0.039,0},{0.047,0},{0.300,0},{0.313,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Visible" value="false" />
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/StaticImage" name="attack_skill" >
+            <Property name="Position" value="{{0.5,240},{1,-140}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="true" />
+            <Window type="YYCommon/StaticImage" name="icon" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYMallImages/sweet_big" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage" name="mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                 <Window type="YYCommon/Label2" name="cd_time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="Text" value="30s" />
+                    <Property name="TextColour" value="ffff9a2d" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+				<Window type ="YYCommon/ShortCutBg" name="short_bg">
+					<Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+					<Property name="ClippedByParent" value = "false"/>
+					<Window type="YYCommon/Label" name="btn_text" >
+						<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+						<Property name="Font" value="yyworld-11" />
+						<Property name="Text" value="E" />
+						<Property name="MaxSize" value="{{1,0},{1,0}}" />
+						<Property name="TextColour" value="FFFFFFFF" />
+						<Property name="AlwaysOnTop" value="true" />
+						<Property name="VertFormatting" value="CentreAligned" />
+						<Property name="TextShadowColour" value="FF000000" />
+						<Property name="MousePassThroughEnabled" value="true" />
+					</Window>
+				</Window>
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/StaticImage" name="elf_skill" >
+            <Property name="Position" value="{{0.5,305},{1,-70}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="true" />
+            <Window type="YYCommon/StaticImage" name="icon" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYMallImages/sweet_big" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage" name="mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="cd_time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="Text" value="30s" />
+                    <Property name="TextColour" value="ffff9a2d" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                    <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                    <Property name="ClippedByParent" value = "false"/>
+                    <Window type="YYCommon/Label" name="btn_text" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-11" />
+                        <Property name="Text" value="T" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="TextColour" value="FFFFFFFF" />
+                        <Property name="AlwaysOnTop" value="true" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="TextShadowColour" value="FF000000" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/StaticImage" name="ring_skill" >
+            <Property name="Position" value="{{0.5,370},{1,-70}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="true" />
+            <Window type="YYCommon/StaticImage" name="icon" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYMallImages/sweet_big" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage" name="mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="cd_time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="Text" value="30s" />
+                    <Property name="TextColour" value="ffff9a2d" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                    <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                    <Property name="ClippedByParent" value = "false"/>
+                    <Window type="YYCommon/Label" name="btn_text" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-11" />
+                        <Property name="Text" value="F" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="TextColour" value="FFFFFFFF" />
+                        <Property name="AlwaysOnTop" value="true" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="TextShadowColour" value="FF000000" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+            </Window>
+        </Window>
+        <Window type="YYCommon/StaticImage" name="jump_skill" >
+            <Property name="Position" value="{{0.5,305},{1,-140}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="true" />
+            <Window type="YYCommon/StaticImage" name="icon" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYMallImages/sweet_big" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage" name="mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="cd_time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="Text" value="30s" />
+                    <Property name="TextColour" value="ffff9a2d" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                    <Property name="Area" value="{{0.2,0},{0.7,0},{0.9,0},{1,0}}" />
+                    <Property name="ClippedByParent" value = "false"/>
+                    <Window type="YYCommon/Label" name="btn_text" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-11" />
+                        <Property name="Text" value="Space" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="TextColour" value="FFFFFFFF" />
+                        <Property name="AlwaysOnTop" value="true" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="TextShadowColour" value="FF000000" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+            </Window>
+        </Window>
+        <Window type="YYCommon/StaticImage" name="swing_skill" >
+            <Property name="Position" value="{{0.5,435},{1,-70}}" />
+            <Property name="Size" value="{{0,60},{0,60}}" />
+            <Property name="Visible" value="true" />
+            <Window type="YYCommon/StaticImage" name="icon" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYMallImages/sweet_big" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage" name="mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="cd_time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="Text" value="30s" />
+                    <Property name="TextColour" value="ffff9a2d" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                    <Property name="Area" value="{{0.2,0},{0.7,0},{0.9,0},{1,0}}" />
+                    <Property name="ClippedByParent" value = "false"/>
+                    <Window type="YYCommon/Label" name="btn_text" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-11" />
+                        <Property name="Text" value="L-Alt" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="TextColour" value="FFFFFFFF" />
+                        <Property name="AlwaysOnTop" value="true" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="TextShadowColour" value="FF000000" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/StaticImage" name="dive_control" >
+            <Property name="Position" value="{{0.5,305},{1,-140}}" />
+            <Property name="Size" value="{{0,125},{0,60}}" />
+            <Property name="Visible" value="false" />
+            <Window type="YYCommon/StaticImage" name="up" >
+                <Property name="Area" value="{{0,0},{0,0},{0,60},{1,0}}" />
+                <Property name="Image" value="YYHudImages/dive_up_nor" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                    <Property name="Area" value="{{0.2,0},{0.7,0},{0.9,0},{1,0}}" />
+                    <Property name="ClippedByParent" value = "false"/>
+                    <Window type="YYCommon/Label" name="btn_text" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-11" />
+                        <Property name="Text" value="space" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="TextColour" value="FFFFFFFF" />
+                        <Property name="AlwaysOnTop" value="true" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="TextShadowColour" value="FF000000" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="YYCommon/StaticImage" name="down" >
+                <Property name="Area" value="{{0,65},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYHudImages/dive_down_nor" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                    <Property name="Area" value="{{0.2,0},{0.7,0},{0.9,0},{1,0}}" />
+                    <Property name="ClippedByParent" value = "false"/>
+                    <Window type="YYCommon/Label" name="btn_text" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-11" />
+                        <Property name="Text" value="C" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="TextColour" value="FFFFFFFF" />
+                        <Property name="AlwaysOnTop" value="true" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="TextShadowColour" value="FF000000" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/MoreSkillPanel" name="more_skill" >
+
+            <Property name="Position" value="{{0.5,240},{1,-140}}" />
+            <Property name="Size" value="{{0,228},{0,60}}" />
+            <Property name="Visible" value="true" />
+
+            <Window type="YYCommon/StaticImage" name="1" >
+                <Property name="Area" value="{{0,3},{0,3},{0,57},{1,-3}}" />
+                <Property name="Visible" value="true" />
+                <Window type="YYCommon/StaticImage" name="icon" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYMallImages/sweet_big" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/StaticImage" name="mask" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Image" value="YYSkill/disable" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-20" />
+                        <Property name="Text" value="30s" />
+                        <Property name="TextColour" value="ffff9a2d" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                    <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                        <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                        <Property name="ClippedByParent" value = "false"/>
+                        <Window type="YYCommon/Label" name="btn_text" >
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Font" value="yyworld-11" />
+                            <Property name="Text" value="1" />
+                            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                            <Property name="TextColour" value="FFFFFFFF" />
+                            <Property name="AlwaysOnTop" value="true" />
+                            <Property name="VertFormatting" value="CentreAligned" />
+                            <Property name="TextShadowColour" value="FF000000" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+            </Window>   
+            <Window type="YYCommon/StaticImage" name="2" >
+                <Property name="Area" value="{{0,57},{0,3},{0,111},{1,-3}}" />
+                <Property name="Visible" value="true" />
+                <Window type="YYCommon/StaticImage" name="icon" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYMallImages/sweet_big" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/StaticImage" name="mask" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Image" value="YYSkill/disable" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-20" />
+                        <Property name="Text" value="30s" />
+                        <Property name="TextColour" value="ffff9a2d" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                    <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                        <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                        <Property name="ClippedByParent" value = "false"/>
+                        <Window type="YYCommon/Label" name="btn_text" >
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Font" value="yyworld-11" />
+                            <Property name="Text" value="2" />
+                            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                            <Property name="TextColour" value="FFFFFFFF" />
+                            <Property name="AlwaysOnTop" value="true" />
+                            <Property name="VertFormatting" value="CentreAligned" />
+                            <Property name="TextShadowColour" value="FF000000" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="YYCommon/StaticImage" name="3" >
+                <Property name="Area" value="{{0,114},{0,3},{0,168},{1,-3}}" />
+                <Property name="Visible" value="true" />
+                <Window type="YYCommon/StaticImage" name="icon" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYMallImages/sweet_big" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/StaticImage" name="mask" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Image" value="YYSkill/disable" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-20" />
+                        <Property name="Text" value="30s" />
+                        <Property name="TextColour" value="ffff9a2d" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                    <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                        <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                        <Property name="ClippedByParent" value = "false"/>
+                        <Window type="YYCommon/Label" name="btn_text" >
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Font" value="yyworld-11" />
+                            <Property name="Text" value="3" />
+                            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                            <Property name="TextColour" value="FFFFFFFF" />
+                            <Property name="AlwaysOnTop" value="true" />
+                            <Property name="VertFormatting" value="CentreAligned" />
+                            <Property name="TextShadowColour" value="FF000000" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="YYCommon/StaticImage" name="4" >
+                <Property name="Area" value="{{0,168},{0,3},{0,225},{1,-3}}" />
+                <Property name="Visible" value="true" />
+                <Window type="YYCommon/StaticImage" name="icon" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYMallImages/sweet_big" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/StaticImage" name="mask" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Image" value="YYSkill/disable" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-20" />
+                        <Property name="Text" value="30s" />
+                        <Property name="TextColour" value="ffff9a2d" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                    <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                        <Property name="Area" value="{{0.7,0},{0.8,0},{0.9,0},{1,0}}" />
+                        <Property name="ClippedByParent" value = "false"/>
+                        <Window type="YYCommon/Label" name="btn_text" >
+                            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                            <Property name="Font" value="yyworld-11" />
+                            <Property name="Text" value="4" />
+                            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                            <Property name="TextColour" value="FFFFFFFF" />
+                            <Property name="AlwaysOnTop" value="true" />
+                            <Property name="VertFormatting" value="CentreAligned" />
+                            <Property name="TextShadowColour" value="FF000000" />
+                            <Property name="MousePassThroughEnabled" value="true" />
+                        </Window>
+                    </Window>
+                </Window>
+            </Window>
+            <Window type ="YYCommon/ShortCutBg" name="short_bg">
+                <Property name="Area" value="{{0.9,0},{0,0},{1,0},{0.3,0}}" />
+                <Property name="ClippedByParent" value = "false"/>
+                <Window type="YYCommon/Label" name="btn_text" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-11" />
+                    <Property name="Text" value="esc" />
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="AlwaysOnTop" value="true" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="TextShadowColour" value="FF000000" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>        
+        </Window>
+
+        
+        
+    </Window>
+</GUILayout>

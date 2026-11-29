@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="InventoryReceiver" name="toolbar" >
+		<Property name="Area" value="{{0.5,-236},{1,-78},{0.5,236},{1,-11}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+    </Window>
+</GUILayout>

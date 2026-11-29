@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="YYCommon/ToolBarItemBg" name="item_bg" >
+        <Property name="Area" value="{{0.02,0},{0.02,0},{0.98,0},{0.98,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Property name="TextColour" value="FFF0BC63" />
+        <Property name="TextShadowColour" value="FF000000" />
+        <Property name="Font" value="yyworld-11" />
+        <Property name="HorzFormatting" value="LeftAligned" />
+        <Window type="YYCommon/ToolProgressBar" name="item_wear" >
+            <Property name="Area" value="{{0.12,0},{0.75,0},{0.87,0},{0.88,0}}" />
+            <Property name="Visible" value="false" />
+            <Property name="StepSize" value="0.01" />
+            <Property name="CurrentProgress" value="0.5" />
+            <Property name="WantsMultiClickEvents" value="false" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="YYCommon/ToolProgressBarheavy" name="item_wear_heavy" >
+            <Property name="Area" value="{{0.12,0},{0.75,0},{0.87,0},{0.88,0}}" />
+            <Property name="Visible" value="false" />
+            <Property name="StepSize" value="0.01" />
+            <Property name="CurrentProgress" value="0.5" />
+            <Property name="WantsMultiClickEvents" value="false" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+		<Window type="YYCommon/StaticImage" name="arena_flag" >
+            <Property name="Area" value="{{0,2},{0,2},{1,-2},{1,-1}}" />
+            <Property name="Visible" value="false" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="elf_equip_level" >
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Area" value="{{0,0},{0,0},{0.5,0},{0.5,0}}" />
+            <Property name="Image" value="YYCommonImages/pack_delete_icon" />
+            <Property name="Visible" value="false" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="new_select_style" >
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Area" value="{{0,-5},{0,-5},{1,5},{1,5}}" />
+            <Property name="Image" value="YYCommonImages/item_select2" />
+            <Property name="ClippedByParent" value="false" />
+            <Property name="Visible" value="false" />
+        </Window>
+    </Window>
+</GUILayout>

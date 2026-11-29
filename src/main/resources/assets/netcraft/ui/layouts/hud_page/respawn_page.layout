@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="respawn_bg" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Window type="YYCommon/StaticImage" name="respawn_img" >
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="Image" value="YYCommonImages/btn_red_push_m" />
+            <Property name="Alpha" value="0.7" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+		<Window type = "DefaultWindow" name="respawn_operator">
+			<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+			<Window type="YYCommon/Label" name="pogai_text" >
+            			<Property name="Area" value="{{0.096,0},{0.199,0},{0.911,0},{0.333,0}}" />
+            <Property name="Font" value="yyworld-25" />
+            <Property name="Text" value="哎呦~你重伤了:("/>
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Property name="TextColour" value="FFFFFFFF" />
+				<Property name="TextShadowColour" value="FF262626" />
+			</Window>
+			<Window type="YYCommon/Label" name="respaw_text" >
+            			<Property name="Area" value="{{0.145,0},{0.592,0},{0.859,0},{0.684,0}}" />
+				<Property name="Font" value="yyworld-20" />
+				<Property name="Text" value="距离重生还需要" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Property name="TextColour" value="FFFFFFFF" />
+				<Property name="TextShadowColour" value="FF262626" />
+			</Window>
+			<Window type="YYCommon/Label" name="time_text" >
+            			<Property name="Area" value="{{0.328,0},{0.672,0},{0.669,0},{0.798,0}}" />
+				<Property name="Font" value="death_page_num" />
+				<Property name="Text" value="04:59" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Property name="TextColour" value="FFFFFFFF" />
+				<Property name="TextShadowColour" value="FF262626" />
+			</Window>
+			<Window type="YYCommon/Label" name="remind_vip" >
+            	<Property name="Area" value="{{0.083,0},{0.336,0},{0.918,0},{0.416,0}}" />
+				<Property name="Font" value="yyworld-18" />
+            	<Property name="Text" value="成为会员可避免经验损失[enter]还可获得原地复活功能" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Property name="TextColour" value="FFFFFFFF" />
+				<Property name="TextShadowColour" value="FF262626" />
+			</Window>
+			<Window type="YYCommon/YellowButton2" name="respawn_btn" >
+            	<Property name="Area" value="{{0.255,0},{0.438,0},{0.485,0},{0.561,0}}" />
+				<Property name="Font" value="yyworld-18" />
+            	<Property name="Text" value="返回复活点(5s)" />
+			</Window>
+			<Window type="YYCommon/Label" name="revival_text" >
+            			<Property name="Area" value="{{0.083,0},{0.336,0},{0.918,0},{0.416,0}}" />
+				<Property name="Text" value="对你实施援助" />
+				<Property name="Font" value="yyworld-18" />
+				<Property name="MaxSize" value="{{1,0},{1,0}}" />
+				<Property name="TextColour" value="FFFFFFFF" />
+				<Property name="TextShadowColour" value="FF262626" />
+				<Property name="HorzFormatting" value="CentreAligned"/>
+			</Window>
+			<Window type="YYCommon/GreenButton2" name="revival_btn" >
+            	<Property name="Area" value="{{0.516,0},{0.436,0},{0.747,0},{0.561,0}}" />
+				<Property name="Font" value="yyworld-18" />
+            	<Property name="Text" value="原地复活" />
+			</Window>
+		</Window>
+    </Window>
+</GUILayout>

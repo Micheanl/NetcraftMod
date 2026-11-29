@@ -169,31 +169,4 @@ public final class Pose {
             return new Transform(position, rotation, scale);
         }
     }
-
-    public static final class Transition {
-        private final Scene scene;
-        private final Animation animation;
-        private final Playback playback;
-        private final double start;
-        private final double duration;
-        private final Matrix4f[] interrupted;
-
-        private Transition(Scene scene, Animation animation, Playback playback, double start, double duration,
-                           Matrix4f[] interrupted) {
-            this.scene = scene;
-            this.animation = animation;
-            this.playback = playback;
-            this.start = start;
-            this.duration = duration;
-            this.interrupted = interrupted;
-        }
-
-        public boolean finished(double seconds) {
-            return seconds - start >= duration;
-        }
-
-        private boolean active(Scene scene, double seconds) {
-            return this.scene == scene && !finished(seconds);
-        }
-    }
 }

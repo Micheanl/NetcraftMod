@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_arena_ob_god_item">
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Window type="YYCommon/StaticImage" name="wugod1">
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="Image" value="YYHudImages/wugod1" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="wugod2">
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="Image" value="YYHudImages/wugod2" />
+        </Window>
+    </Window>
+</GUILayout>

@@ -1,13 +1,13 @@
 package com.micheanl.netcraftmod.client.model.render;
 
 import com.micheanl.netcraftmod.client.model.scene.Playback;
-import com.micheanl.netcraftmod.client.model.scene.Pose;
+import com.micheanl.netcraftmod.client.model.scene.Transition;
 import java.util.Objects;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 public record Instance(Identifier model, Vec3 position, float yaw, float scale, String animation, Playback playback,
-                       Pose.Transition transition) {
+                       Transition transition) {
     public Instance {
         Objects.requireNonNull(model, "model");
         Objects.requireNonNull(position, "position");
@@ -30,7 +30,7 @@ public record Instance(Identifier model, Vec3 position, float yaw, float scale, 
         return withAnimation(animation, playback, transition);
     }
 
-    Instance withAnimation(String animation, Playback playback, Pose.Transition transition) {
+    Instance withAnimation(String animation, Playback playback, Transition transition) {
         return new Instance(model, position, yaw, scale, animation, playback, transition);
     }
 

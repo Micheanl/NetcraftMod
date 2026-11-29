@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_pve_arena_bg" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+
+        <Window type="YYCommon/NewHudAreanBg" name="res_bg" >
+            <Property name="Area" value="{{0.85,0},{0.36,0},{1.02,0},{0.58,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/Label2" name="res" >
+                <Property name="Area" value="{{0.02,0},{0,10},{1,0},{1,0}}" />
+                <Property name="Font" value="yyworld-16" />
+                <Property name="LineSpace" value="5" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="LeftAligned" />
+                <Property name="ClippedByParent" value="false" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>

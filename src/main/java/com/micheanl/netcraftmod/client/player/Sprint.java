@@ -8,6 +8,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 public final class Sprint {
     private static final long[] LAST_PRESS = new long[4];
+    private static KeyMapping[] directions;
 
     private Sprint() {
     }
@@ -20,10 +21,12 @@ public final class Sprint {
     }
 
     public static void scan(Minecraft minecraft, LocalPlayer player) {
-        KeyMapping[] directions = {
-                minecraft.options.keyUp, minecraft.options.keyDown,
-                minecraft.options.keyLeft, minecraft.options.keyRight
-        };
+        if (directions == null) {
+            directions = new KeyMapping[]{
+                    minecraft.options.keyUp, minecraft.options.keyDown,
+                    minecraft.options.keyLeft, minecraft.options.keyRight
+            };
+        }
         long window = Math.max(0, minecraft.options.sprintWindow().get()) * 1_000_000L;
         long now = Util.getNanos();
         for (int index = 0; index < directions.length; index++) {

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="YYCommon/ElfPopBg" name="PopTipBg">
+        <Property name="Area" value="{{0.35,0},{0.4,0},{0.65,0},{0.6,0}}" />
+        <Window type="YYCommon/Label2" name="title_lab" >
+            <Property name="Area" value="{{0.051,0},{0.056,0},{0.940,0},{0.239,0}}" />
+            <Property name="TextColour" value="FFF59C33" /> 
+            <Property name="Font" value="yyworld-18" />
+            <Property name="HorzFormatting" value="LeftAligned" />
+            <Property name="VertFormatting" value="CentreAligned" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Visible" value="true" />
+            <Property name="Text" value="迷雾之殇" />
+        </Window>
+
+        <Window type="YYCommon/Label2" name="des_lab" >
+            <Property name="Area" value="{{0.054,0},{0.255,0},{0.967,0},{0.934,0}}" />
+            <Property name="TextColour" value="FFCFCFCF" /> 
+            <Property name="Font" value="yyworld-15" />
+            <Property name="HorzFormatting" value="WordWrapLeftAligned" />
+            <Property name="VertFormatting" value="TopAligned" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Property name="Visible" value="true" />
+            <Property name="Text" value="进入尼伯龙根后将受到迷雾之殇的影响：积累到一定数值后，将受到负面影响；[enter]积累到100时，将立即死亡！[enter]离开尼伯龙根，迷雾之殇会缓慢消退。" />
+
+        </Window>
+    </Window>
+</GUILayout>

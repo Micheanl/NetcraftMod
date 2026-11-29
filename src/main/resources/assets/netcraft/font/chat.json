@@ -1,0 +1,1056 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/a.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/aiqing.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/aixin.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/baihe.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/baozha.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/beishang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/bobantang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/buxie.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/chuiqi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/cixia.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/cold.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/dabian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/dangao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/dengyan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/diamond.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue10e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ehun.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue10f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/emo.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/feiwen.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/fengye.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/fennu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ganga.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/gaoji.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/gaoxing.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/guer.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue117"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/guilian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/guzhang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/han.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/hanhua.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/haoren.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/hecai.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/heng.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue11e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/horse.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue11f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/hot.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/houzi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/huaji.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/huangguan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/huaxinmao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/huoyan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ji.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jidong.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue127"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jingkong.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue128"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jinzhang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue129"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jinzhi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue12a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jitui.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue12b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jiujie.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue12c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jujue.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue12d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/jushou.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue12e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/kan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue12f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/kanbudao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue130"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/keai.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue131"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/keshui.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue132"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/keyi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue133"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/koushui.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue134"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/kouzhao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue135"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ku.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue136"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/kugualian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue137"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/laba.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue138"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/langman.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue139"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/laoshu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue13a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/liwu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue13b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/mask.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue13c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/meiguihua.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue13d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/meiyan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue13e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/mengbi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue13f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/mogu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/nanguadeng.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue141"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/nanguo.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue142"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/nanshou.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue143"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/niu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue144"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ok.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue145"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/pijiu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue146"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/qinwen.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue147"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/qiqiu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue148"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/semimi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue149"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shandian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue14a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shangxinmao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue14b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shengdanlaoren.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue14c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shengdanshu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue14d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shengqi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue14e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shepi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue14f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shiai.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shumiao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/shuye.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/siyecao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/taiyanglian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/tiaopi.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue155"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/tushe.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue156"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/weiqu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue157"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/woyun.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue158"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xiangrikui.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue159"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xianhua.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue15a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xianrenzhang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue15b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xiaolian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue15c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xiaolianmao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue15d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xigua.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue15e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xingxing.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue15f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xinsui.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue160"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xiuse.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue161"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xswl.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue162"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xuehua.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue163"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/xueren.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue164"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ye.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue165"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/yeah.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue166"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/yijianchuanxin.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue167"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/yuelianglian.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue168"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/yusan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue169"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/zan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue16a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/zhangyu.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue16b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/zhuakuang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue16c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/ziya.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue16d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/zouni.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue16e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/zuichan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue16f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/fashao.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue170"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/gongyang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue171"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/muyang.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue172"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "netcraft:gui/sprites/ui/emoji/yaowan.png",
+      "height": 11,
+      "ascent": 9,
+      "chars": [
+        "\ue173"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "netcraft:yyworld"
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="exp_view" >
+        <Property name="Area" value="{{0.377,0},{0.910,0},{0.643,0},{0.9264,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <!-- ＋经验提示区域 -->
+         <Window type="DefaultWindow" name="exp_area" >
+            <Property name="Area" value="{{0.2,0},{0.25,0},{0.7,0},{0.85,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <!-- 进度条 -->
+        <Window type="YYCommon/ExpProgressBar" name="exp_probar" >
+            <Property name="Area" value="{{0.1,0},{0,0},{0.984,0},{1,0}}" />
+            <Property name="StepSize" value="0.01" />
+            <Property name="CurrentProgress" value="0" />
+            <Property name="WantsMultiClickEvents" value="false" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <!-- 经验值文字 -->
+        <Window type="YYCommon/Label" name="level_text" >
+                <Property name="Area" value="{{0,0},{0,0},{0.09,0},{1,0}}" />
+                <Property name="HorzFormatting" value="RightAligned" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="MouseInputPropagationEnabled" value="true" />
+                <Property name="TextShadowColour" value="FF402913" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Font" value="yyworld-14" />
+                <Property name="Text" value="Lv:0" />
+        </Window>
+    </Window>
+</GUILayout>

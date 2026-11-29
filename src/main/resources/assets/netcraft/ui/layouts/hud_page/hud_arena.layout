@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_arena_bg" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+
+        <Window type="YYCommon/ImgButton2" name="btn_score" >
+            <Property name="Position" value="{{0,0},{0.35,0}}" />
+            <Property name="Size" value="{{0.028,0},{0.0638,0}}" />
+            <Property name="Image" value="YYMatches/btn_score_normal" />
+        </Window>
+
+        <Window type="YYCommon/ImgButton2" name="btn_map" >
+            <Property name="Position" value="{{0,0},{0.45,0}}" />
+            <Property name="Image" value="YYHudImages/arena_map_btn" />
+        </Window>
+
+        <Window type="YYCommon/PopTipBg" name="res_bg" >
+            <Property name="Area" value="{{0.9,0},{0.30,0},{1.05,0},{0.52,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/Label2" name="res" >
+                <Property name="Area" value="{{0.02,0},{0.02,0},{1,0},{0.98,0}}" />
+                <Property name="Font" value="yyworld-16" />
+				<Property name="LineSpace" value="5" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="LeftAligned" />
+				<Property name="VertFormatting" value="CentreAligned" />
+                <Property name="ClippedByParent" value="false" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/ArenaHudBg" name="follow_bg" >
+            <Property name="Area" value="{{0.37,0},{0.85,0},{0.63,0},{0.97,0}}" />
+            <Window type="YYCommon/Label2" name="tip" >
+                <Property name="Area" value="{{0,0},{0.05,0},{1,0},{0.5,0}}" />
+                <Property name="Font" value="yyworld-18" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="Text" value="正在观战：XXX" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="DefaultWindow" name="camera_bg" >
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Window type="YYCommon/Label2" name="txt_left" >
+                    <Property name="Area" value="{{0,0},{0.5,0},{0.4,0},{0.9,0}}" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="HorzFormatting" value="RightAligned" />
+                    <Property name="Text" value="自由视角" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="follow_mode" >
+                    <Property name="Area" value="{{0.42,0},{0.55,0},{0.58,0},{0.85,0}}" />
+                    <Property name="Image" value="YYHudImages/view_mode_left" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2" name="txt_right" >
+                    <Property name="Area" value="{{0.6,0},{0.5,0},{1,0},{0.9,0}}" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="HorzFormatting" value="LeftAligned" />
+                    <Property name="Text" value="跟随视角" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+            </Window>
+        </Window>
+
+        <Window type="YYCommon/ArenaHudBg" name="fight_bg" >
+            <Property name="Position" value="{{1,-274},{0,76}}" />
+            <Property name="Size" value="{{0,254},{0,28}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/ArenaHudBgNoTop" name="time_bg" >
+                <Property name="Position" value="{{0.05,0},{1,0}}" />
+                <Property name="Size" value="{{0.9,0},{1,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+                <Window type="YYCommon/Label2" name="time" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-14" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="HorzFormatting" value="CentreAligned" />
+                </Window>
+                <Window type="YYCommon/Label2" name="blue_score" >
+                    <Property name="Area" value="{{0.06,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-14" />
+                    <Property name="TextColour" value="FF32a8fa" />
+                    <Property name="HorzFormatting" value="LeftAligned" />
+                    <Property name="Text" value="5/5" />
+                </Window>
+                <Window type="YYCommon/Label2" name="yellow_score" >
+                    <Property name="Area" value="{{0,0},{0,0},{0.94,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-14" />
+                    <Property name="TextColour" value="FFeecb4d" />
+                    <Property name="HorzFormatting" value="RightAligned" />
+                    <Property name="Text" value="5/5" />
+                </Window>
+            </Window>
+            <Window type="YYCommon/StaticImage" name="fight" >
+                <Property name="Position" value="{{0.4255,0},{0,-4}}" />
+                <Property name="Size" value="{{0.1489,0},{1,2}}" />
+                <Property name="Image" value="YYCommonImages/arena_fight_icon" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+            </Window>
+            <Window type="YYCommon/Label2" name="blue_txt" >
+                <Property name="Area" value="{{0.0,0},{0.14,0},}" />
+                <Property name="Size" value="{{0.5,0},{0.72,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+				<Property name="Font" value="yyworld-14" />
+                <Property name="TextColour" value="FF32a8fa" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="red_txt" >
+                <Property name="Position" value="{{0.5,0},{0.14,0}}" />
+                <Property name="Size" value="{{0.5,0},{0.72,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+				<Property name="Font" value="yyworld-14" />
+                <Property name="TextColour" value="FFeecb4d" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+            <!-- <Window type="YYCommon/ArenaLifeBarBlue" name="life_blue" >
+                <Property name="Position" value="{{0.03,0},{0.23,0}}" />
+                <Property name="Size" value="{{0.26,0},{0.5555,0}}" />
+                <Property name="StepSize" value="0.01" />
+                <Property name="CurrentProgress" value="1" />
+                <Property name="WantsMultiClickEvents" value="false" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ReversedProgress" value="true" />
+                <Property name="Visible" value="false" />
+            </Window>
+            <Window type="YYCommon/ArenaLifeBarRed" name="life_red" >
+                <Property name="Position" value="{{0.71,0},{0.23,0}}" />
+                <Property name="Size" value="{{0.26,0},{0.5555,0}}" />
+                <Property name="StepSize" value="0.01" />
+                <Property name="Visible" value="false" />
+                <Property name="CurrentProgress" value="1" />
+                <Property name="WantsMultiClickEvents" value="false" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window> -->
+            <Window type="YYCommon/StaticImage" name="blue_icon" >
+                <Property name="Position" value="{{-0.05,0},{-0.3,0}}" />
+                <Property name="Size" value="{{0.13,0},{1.4,0}}" />
+                <Property name="Image" value="YYMatches/arena_blue_icon" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="yellow_icon" >
+                <Property name="Position" value="{{0.92,0},{-0.3,0}}" />
+                <Property name="Size" value="{{0.13,0},{1.4,0}}" />
+                <Property name="Image" value="YYMatches/arena_yellow_icon" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="ClippedByParent" value="false" />
+            </Window>
+        </Window>
+
+        <Window type="DefaultWindow" name="pvp_status_bar">
+            <Property name="Area" value="{{0.300,0},{0.053,0},{0.702,0},{0.180,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <LayoutImport filename="hud_page/hud_pvp_status_bar.layout"/>
+        </Window>
+    </Window>
+</GUILayout>

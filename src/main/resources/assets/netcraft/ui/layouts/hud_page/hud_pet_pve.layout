@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_pet_pve" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/StaticImage" name="title_frame">
+            <Property name="Area" value="{{0.357,0},{0.062,0},{0.653,0},{0.113,0}}" />
+            <Property name="Image" value="YYPet/pet_hud_frame" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/Label2" name="attack_name">
+                <Property name="Area" value="{{0.058,0},{0.000,0},{0.371,0},{1.000,0}}" />
+                <Property name="TextColour" value="FFd8d8d8" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="defend_name">
+                <Property name="Area" value="{{0.621,0},{0.000,0},{0.943,0},{1.000,0}}" />
+                <Property name="TextColour" value="FFd8d8d8" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+            </Window>
+            <Window type="YYCommon/Label2" name="time">
+                <Property name="Area" value="{{0.390,0},{0.000,0},{0.586,0},{1.000,0}}" />
+                <Property name="TextColour" value="FFffffff" />
+                <Property name="Font" value="yyworld-12" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="VertFormatting" value="CentreAligned" />
+            </Window>
+
+            
+        </Window>
+        <Window type="YYCommon/StaticImage" name="attack_avatar" >
+            <Property name="Area" value="{{0.328,0},{0.046,0},{0.374,0},{0.128,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="defend_avatar" >
+            <Property name="Area" value="{{0.638,0},{0.046,0},{0.682,0},{0.128,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+
+        <Window type="InventoryReceiverNew" name="attack_receiver" >
+            <Property name="Area" value="{{0.023,0},{0.799,0},{0.414,0},{0.967,0}}" />
+        </Window>
+        <Window type="InventoryReceiverNew" name="defend_receiver" >
+            <Property name="Area" value="{{0.587,0},{0.797,0},{0.977,0},{0.964,0}}" />
+        </Window>
+
+        <Window type="DefaultWindow" name="attack_fetter" >
+            <Property name="Area" value="{{0.024,0},{0.046,0},{0.208,0},{0.447,0}}" />
+            <Window type="YYCommon/ScrollablePane" name="scroll" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            </Window>
+        </Window>
+        <Window type="DefaultWindow" name="defend_fetter" >
+            <Property name="Area" value="{{0.792,0},{0.046,0},{0.978,0},{0.447,0}}" />
+            <Window type="YYCommon/ScrollablePane" name="scroll" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>

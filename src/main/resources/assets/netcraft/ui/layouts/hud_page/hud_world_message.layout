@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 好友列表主界面  -->
+<GUILayout version="4" >
+    <Window type="DefaultWindow">
+        <Property name="Area" value="{{0,0},{0.024,0},{1.0,0},{0.44,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/ListView" name="world_message_list" >
+        	<Property name="Disabled" value="true" />
+            <Property name="Area" value="{{0.03,0},{0.45,0},{1,0},{0.92,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+        <Window type="YYCommon/StaticImage" name="chat_icon" >
+ 		    <Property name="Area" value="{{0,0},{0.45,0},{0.03,0},{0.78,0}}" />
+            <Property name="Image" value="YYHudImages/hud_chat_hide" />
+        </Window>
+    </Window>    
+</GUILayout>

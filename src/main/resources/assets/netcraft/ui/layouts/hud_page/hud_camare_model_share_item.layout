@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name ="itemBg">
+        <Property name="Area" value="{{0,0},{0,0},{1.0,0},{1.0,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="YYCommon/StaticImage" name ="iconImg">
+            <Property name="Area" value="{{0,0},{0,0},{1.0,0},{1.0,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+        </Window>
+    </Window>    
+</GUILayout>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+	<Window type="DefaultWindow" name="fly_boss_hud">
+		<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+		<Property name="Visible" value="true"/>
+		<Property name="MousePassThroughEnabled" value="true" />
+		<Window type="YYCommon/StaticImage" name="boss_icon">
+			<Property name="Area" value="{{0.334,0},{0.09,0},{0.4,0},{0.196,0}}" />
+			<Property name="Image" value="YYTreasueMap/dragon_head" />
+		</Window>
+	    <Window type="DefaultWindow" name="boss_hp_bars" >
+	        <Property name="Area" value="{{0.4,0},{0.13,0},{0.665,0},{0.15,0}}" />
+	        <Window type="YYCommon/BossBloodFullProgressBar" name="full_bar">
+	        	<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+	        </Window>
+	        <Window type="YYCommon/BossBloodGreaterProgressBar" name="greater_bar">
+	        	<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+	        </Window>
+	        <Window type="YYCommon/BossBloodLittleProgressBar" name="little_bar">
+	        	<Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+	        </Window>
+	        <Window type="YYCommon/Label" name="percent" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Font" value="yyworld-16" />
+                <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                <Property name="TextColour" value="FFFFFFFF" />
+                <Property name="TextShadowColour" value="FF333333" /> 
+                <Property name="HorzFormatting" value="CentreAligned" />
+            </Window>
+	    </Window>
+    </Window>
+</GUILayout>

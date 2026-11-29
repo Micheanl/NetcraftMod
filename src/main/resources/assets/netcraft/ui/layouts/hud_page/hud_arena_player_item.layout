@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_arena_player_item" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="DefaultWindow" name="buff_group" >
+            <Property name="Area" value="{{0.044,0},{0.022,0},{0.942,0},{0.333,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="InventoryReceiverNew" name="buff_receiver" >
+                <Property name="Area" value="{{0.000,0},{0.000,0},{1.000,0},{1.000,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+        </Window>
+
+        <Window type="DefaultWindow" name="player_info" >
+            <Property name="Area" value="{{0.021,0},{0.458,0},{0.965,0},{0.831,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/StaticImage">
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYHudImages/player_bg" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="player_index">
+                <Property name="Area" value="{{0.047,0},{0.337,0},{0.177,0},{0.652,0}}" />
+                <Property name="Image" value="YYHudImages/blue_index_1" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/Label2" name="name_text" >
+                <Property name="Area" value="{{0.186,0},{0.347,0},{0.967,0},{0.659,0}}" />
+                <Property name="Font" value="yyworld-10" />
+                <Property name="TextColour" value="FF00D2F5" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" /> 
+                <Property name="Text" value="测试测试测试" /> 
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/StaticImage">
+                <Property name="Area" value="{{0.037,0},{0.804,0},{0.959,0},{0.919,0}}" />
+                <Property name="Image" value="YYHudImages/player_hp_bg" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/StaticImage" name="hp_porgress">
+                <Property name="Area" value="{{0.037,0},{0.804,0},{0.959,0},{0.919,0}}" />
+                <Property name="Image" value="YYHudImages/player_hp" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/Label" name="hp_text" >
+                <Property name="Area" value="{{0.037,0},{0.764,0},{0.959,0},{0.959,0}}" />
+                <Property name="Font" value="yyworld-10" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" /> 
+                <Property name="Text" value="" /> 
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Property name="Outline" value="2" />   
+                <Property name="TextColour" value="ffffffff" />
+                <Property name="TextShadowColour" value="FF000000" /> 
+            </Window>
+        </Window>
+
+        <Window type="DefaultWindow" name="player_status_info">
+            <Property name="Area" value="{{0.022,0},{0.852,0},{0.960,0},{0.973,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/StaticImage">
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Image" value="YYHudImages/player_status_bg" />
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+            <Window type="YYCommon/Label2" name="text" >
+                <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                <Property name="Font" value="yyworld-10" />
+                <Property name="TextColour" value="FFE37060" />
+                <Property name="VertFormatting" value="CentreAligned" />
+                <Property name="HorzFormatting" value="CentreAligned" />
+                <Property name="Text" value="淘汰" /> 
+                <Property name="MousePassThroughEnabled" value="true" />
+            </Window>
+        </Window>
+
+        <Window type="DefaultWindow" name="skill_group" >
+            <Property name="Area" value="{{0.050,0},{0.336,0},{0.928,0},{0.541,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="DefaultWindow" name="skill_1" >
+                <Property name="Area" value="{{0.000,0},{0.000,0},{0.252,0},{1.000,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYHudImages/skill_bg" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_icon">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-10" />
+                        <Property name="Text" value="30" />
+                        <Property name="TextColour" value="fffcfdfd" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="DefaultWindow" name="skill_2" >
+                <Property name="Area" value="{{0.253,0},{0.000,0},{0.499,0},{1.000,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYHudImages/skill_bg" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_icon">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-10" />
+                        <Property name="Text" value="30" />
+                        <Property name="TextColour" value="fffcfdfd" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="DefaultWindow" name="skill_3" >
+                <Property name="Area" value="{{0.503,0},{0.000,0},{0.754,0},{1.000,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYHudImages/skill_bg" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_icon">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-10" />
+                        <Property name="Text" value="30" />
+                        <Property name="TextColour" value="fffcfdfd" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                </Window>
+            </Window>
+            <Window type="DefaultWindow" name="skill_4" >
+                <Property name="Area" value="{{0.757,0},{0.000,0},{1.000,0},{1.000,0}}" />
+                <Property name="MousePassThroughEnabled" value="true" />
+                <Window type="YYCommon/StaticImage">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYHudImages/skill_bg" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_icon">
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/StaticImage" name="skill_mask" >
+                    <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                    <Property name="Image" value="YYSkill/disable" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                    <Window type="YYCommon/Label2" name="cd_time" >
+                        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                        <Property name="Font" value="yyworld-10" />
+                        <Property name="Text" value="30" />
+                        <Property name="TextColour" value="fffcfdfd" />
+                        <Property name="VertFormatting" value="CentreAligned" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                </Window>
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>

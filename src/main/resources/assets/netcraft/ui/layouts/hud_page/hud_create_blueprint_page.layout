@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<GUILayout version="4" >
+    <Window type="DefaultWindow" name="hud_create_blueprint_page_root" >
+        <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+        <Property name="MousePassThroughEnabled" value="true" />
+        <Window type="DefaultWindow" name="hud_create_blueprint_page" >
+            <Property name="Area" value="{{0,0},{0,0},{1,0},{1,0}}" />
+            <Property name="MaxSize" value="{{1,0},{1,0}}" />
+            <Property name="MousePassThroughEnabled" value="true" />
+            <Window type="YYCommon/StaticImage" name="point_hint" >
+                <Property name="Area" value="{{0.006,0},{0.009,0},{0.092,0},{0.166,0}}" />
+                <Property name="Image" value="YYPriLand/blueprint_hint" />
+            </Window>
+            <Window type="YYCommon/CommonBG" name="opt_panel">
+                <Property name="Area" value="{{0.603,0},{0.012,0},{0.993,0},{0.671,0}}" />
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.026,0},{0.072,0},{0.299,0},{0.161,0}}" />
+                    <Property name="Font" value="yyworld-18" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="Text" value="图纸名称:" />
+                    <Property name="HorzFormatting" value="RightAligned" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.106,0},{0.221,0},{0.191,0},{0.303,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="Text" value="1:" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" /> 
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="point_btn_1">
+                    <Property name="Area" value="{{0.229,0},{0.221,0},{0.390,0},{0.309,0}}" />
+                    <Property name="Image" value="YYPriLand/blueprint_point" />
+                </Window>
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.575,0},{0.222,0},{0.659,0},{0.307,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="Text" value="2:" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" /> 
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="YYCommon/ImgButton2" name="point_btn_2">
+                    <Property name="Area" value="{{0.681,0},{0.221,0},{0.865,0},{0.309,0}}" />
+                    <Property name="Image" value="YYPriLand/blueprint_point" />
+                </Window>
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.040,0},{0.344,0},{0.106,0},{0.438,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="Text" value="x:" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" /> 
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="DefaultWindow" name="1_x" >
+                    <Property name="Area" value="{{0.114,0},{0.334,0},{0.502,0},{0.453,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="sub">
+                        <Property name="Area" value="{{0.000,0},{0.144,0},{0.182,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="add">
+                        <Property name="Area" value="{{0.808,0},{0.151,0},{0.991,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/BluePrintEditbox" name="edit" >
+                        <Property name="Area" value="{{0.225,0},{0.000,0},{0.760,0},{1.000,0}}" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                        <Property name="HorzFormatting" value="CentreAligned" />
+                    </Window>
+                </Window>
+                <Window type="DefaultWindow" name="2_x" >
+                    <Property name="Area" value="{{0.581,0},{0.340,0},{0.964,0},{0.454,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="sub">
+                        <Property name="Area" value="{{0.000,0},{0.144,0},{0.182,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="add">
+                        <Property name="Area" value="{{0.808,0},{0.151,0},{0.991,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/BluePrintEditbox" name="edit" >
+                        <Property name="Area" value="{{0.225,0},{0.000,0},{0.760,0},{1.000,0}}" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                    </Window>
+                </Window>
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.040,0},{0.494,0},{0.106,0},{0.600,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="Text" value="y:" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" /> 
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="DefaultWindow" name="1_y" >
+                    <Property name="Area" value="{{0.114,0},{0.487,0},{0.502,0},{0.605,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="sub">
+                        <Property name="Area" value="{{0.000,0},{0.144,0},{0.182,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="add">
+                        <Property name="Area" value="{{0.808,0},{0.151,0},{0.991,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/BluePrintEditbox" name="edit" >
+                        <Property name="Area" value="{{0.225,0},{0.000,0},{0.760,0},{1.000,0}}" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                    </Window>
+                </Window>
+                <Window type="DefaultWindow" name="2_y" >
+                    <Property name="Area" value="{{0.581,0},{0.487,0},{0.964,0},{0.605,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="sub">
+                        <Property name="Area" value="{{0.000,0},{0.144,0},{0.182,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="add">
+                        <Property name="Area" value="{{0.808,0},{0.151,0},{0.991,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/BluePrintEditbox" name="edit" >
+                        <Property name="Area" value="{{0.225,0},{0.000,0},{0.760,0},{1.000,0}}" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                    </Window>
+                </Window>
+                <Window type="YYCommon/Label2">
+                    <Property name="Area" value="{{0.040,0},{0.649,0},{0.106,0},{0.751,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Property name="Text" value="z:" />
+                    <Property name="VertFormatting" value="CentreAligned" />
+                    <Property name="HorzFormatting" value="CentreAligned" /> 
+                    <Property name="MousePassThroughEnabled" value="true" />
+                </Window>
+                <Window type="DefaultWindow" name="1_z" >
+                    <Property name="Area" value="{{0.114,0},{0.637,0},{0.502,0},{0.757,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="sub">
+                        <Property name="Area" value="{{0.000,0},{0.144,0},{0.182,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="add">
+                        <Property name="Area" value="{{0.808,0},{0.151,0},{0.991,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/BluePrintEditbox" name="edit" >
+                        <Property name="Area" value="{{0.225,0},{0.000,0},{0.760,0},{1.000,0}}" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                    </Window>
+                </Window>
+                <Window type="DefaultWindow" name="2_z" >
+                    <Property name="Area" value="{{0.581,0},{0.637,0},{0.964,0},{0.757,0}}" />
+                    <Window type="YYCommon/ImgButton2" name="sub">
+                        <Property name="Area" value="{{0.000,0},{0.144,0},{0.182,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_sub" />
+                    </Window>
+                    <Window type="YYCommon/ImgButton2" name="add">
+                        <Property name="Area" value="{{0.808,0},{0.151,0},{0.991,0},{0.806,0}}" />
+                        <Property name="Image" value="YYHudImages/camera_fov_add" />
+                    </Window>
+                    <Window type="YYCommon/BluePrintEditbox" name="edit" >
+                        <Property name="Area" value="{{0.225,0},{0.000,0},{0.760,0},{1.000,0}}" />
+                        <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                    </Window>
+                </Window>
+                
+                <Window type="YYCommon/BluePrintEditbox" name="edit_blueprint_name" >
+                    <Property name="Area" value="{{0.314,0},{0.065,0},{0.930,0},{0.180,0}}" />
+                    <Property name="MaxSize" value="{{1,0},{1,0}}" />
+                    <Property name="Font" value="yyworld-15" />
+                    <Property name="TextColour" value="FFFFFFFF" />
+                    <Window type="YYCommon/Label2" name="hint">
+                        <Property name="Area" value="{{0.03,0},{0,0},{1,0},{1,0}}" />
+                        <Property name="Font" value="yyworld-15" />
+                        <Property name="TextColour" value="FFC0C0C0" />
+                        <Property name="Text" value="请输入图纸名称" />
+                        <Property name="HorzFormatting" value="LeftAligned" />
+                        <Property name="MousePassThroughEnabled" value="true" />
+                    </Window>
+                </Window>
+                <Window type="YYCommon/RedButton2" name="btn_close" >
+                    <Property name="Area" value="{{0.084,0},{0.813,0},{0.351,0},{0.949,0}}" />
+                    <Property name="Font" value="yyworld-20" />
+                    <Property name="Text" value="退出" />
+                </Window>
+                <Window type="YYCommon/YellowButton2" name="btn_reset" >
+                    <Property name="Area" value="{{0.365,0},{0.813,0},{0.634,0},{0.949,0}}" />
+                    <Property name="Font" value="yyworld-20" />
+                    <Property name="Text" value="重置" />
+                </Window>
+                <Window type="YYCommon/GreenButton2" name="btn_affirm" >
+                    <Property name="Area" value="{{0.651,0},{0.813,0},{0.919,0},{0.949,0}}" />
+                    <Property name="Font" value="yyworld-20" />
+                    <Property name="Text" value="确认" />
+                </Window>
+
+                
+            </Window>
+        </Window>
+    </Window>
+</GUILayout>
+

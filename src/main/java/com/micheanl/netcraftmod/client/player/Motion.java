@@ -3,21 +3,22 @@ package com.micheanl.netcraftmod.client.player;
 import com.micheanl.netcraftmod.client.model.scene.Animation;
 import com.micheanl.netcraftmod.client.model.scene.Playback;
 import com.micheanl.netcraftmod.client.model.scene.Pose;
+import com.micheanl.netcraftmod.client.model.scene.Transition;
 
 final class Motion {
     private static final Pose POSE = new Pose();
-    private final Avatars.Visual visual;
+    private final AvatarConfig.Visual visual;
     private Action action;
-    private Avatars.Sequence sequence;
+    private AvatarConfig.Sequence sequence;
     private Playback playback;
-    private Pose.Transition transition;
+    private Transition transition;
     private Object swing;
     private int hurtTime;
     private double ends;
     private double lastSeconds = Double.NEGATIVE_INFINITY;
     private Request lastManual;
 
-    Motion(Avatars.Visual visual) {
+    Motion(AvatarConfig.Visual visual) {
         this.visual = visual;
     }
 
@@ -84,7 +85,7 @@ final class Motion {
         return new Frame(sequence.clip(), playback, transition);
     }
 
-    record Frame(String clip, Playback playback, Pose.Transition transition) {
+    record Frame(String clip, Playback playback, Transition transition) {
     }
 
     record Request(String clip, Playback playback) {
