@@ -105,10 +105,8 @@ public final class Hud {
     }
 
     public boolean covers(Minecraft minecraft, int width, int height, double x, double y) {
-        if (minecraft.gui.hud.isHidden()) {
-            return false;
-        }
-        if (Chat.INSTANCE.covers(minecraft, width, height, x, y)) {
+        if ((!minecraft.gui.hud.isHidden() || minecraft.gui.screen() instanceof Conversation)
+                && Chat.INSTANCE.covers(minecraft, width, height, x, y)) {
             return true;
         }
         if (!visible(minecraft, minecraft.player)) {

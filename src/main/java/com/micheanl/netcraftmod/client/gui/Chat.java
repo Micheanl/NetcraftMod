@@ -77,7 +77,7 @@ public final class Chat {
         }
         minimized = !minimized;
         panel = null;
-        endEditing();
+        showLatest();
         return true;
     }
 
@@ -189,8 +189,7 @@ public final class Chat {
                 return Click.INPUT;
             }
             if (Panel.emoji(picker).contains(x, y) && blocked(minecraft) == null) {
-                picker = !picker;
-                emojiRow = 0;
+                togglePicker();
                 return composing ? Click.USED : Click.INPUT;
             }
             if (Panel.send(picker).contains(x, y) && blocked(minecraft) == null) {
@@ -386,7 +385,7 @@ public final class Chat {
         }
     }
 
-    void endEditing() {
+    void showLatest() {
         picker = false;
         filterOpen = false;
         scroll = 0;
@@ -398,11 +397,12 @@ public final class Chat {
 
     private void select(Channel channel) {
         selected = channel;
-        scroll = 0;
-        filterOpen = false;
-        if (channel == Channel.PRIVATE && contact == null) {
-            picker = false;
-        }
+        showLatest();
+    }
+
+    void togglePicker() {
+        picker = !picker;
+        emojiRow = 0;
     }
 
     boolean picker() {
@@ -462,7 +462,7 @@ public final class Chat {
         contact = null;
         minimized = false;
         panel = null;
-        endEditing();
+        showLatest();
     }
 
     private static Identifier icon(String name) {

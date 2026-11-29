@@ -154,6 +154,7 @@ public final class Conversation extends ChatScreen {
         if (text.startsWith("/")) {
             if (minecraft.player.chatAbilities().canSendCommands()) {
                 super.handleChatInput(text, history);
+                chat.showLatest();
             }
         } else if (!text.isEmpty() && chat.blocked(minecraft) == null) {
             if (history) {
@@ -165,13 +166,14 @@ public final class Conversation extends ChatScreen {
             } else {
                 minecraft.player.connection.sendChat(routed);
             }
+            chat.showLatest();
         }
     }
 
     @Override
     public void removed() {
         super.removed();
-        chat.endEditing();
+        chat.showLatest();
     }
 
     private void arrangeInput() {

@@ -183,7 +183,8 @@ final class History {
                 return false;
             }
             if (channel == Channel.WORLD) {
-                return message.channel() == null || (filters & (1 << message.channel().ordinal())) != 0;
+                return message.channel() == null || message.channel() == Channel.WORLD
+                        || (filters & (1 << message.channel().ordinal())) != 0;
             }
             if (message.channel() != channel) {
                 return message.channel() == null && (channel != Channel.PRIVATE || contact != null);

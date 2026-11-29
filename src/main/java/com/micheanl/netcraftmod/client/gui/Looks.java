@@ -33,7 +33,18 @@ public final class Looks extends SimplePreparableReloadListener<Map<String, Map<
             Map.entry("YYCommon/EnterBg", Set.of("frame")),
             Map.entry("BrownButtonImageBL", Set.of("normal")),
             Map.entry("YellowButtonImageBL", Set.of("normal")),
-            Map.entry("RedButtonImage", Set.of("normal", "disabled"))
+            Map.entry("RedButtonImage", Set.of("normal", "disabled")),
+            Map.entry("GreenButtonImage", Set.of("normal")),
+            Map.entry("BlueButtonImage", Set.of("normal")),
+            Map.entry("YellowButtonImage", Set.of("normal")),
+            Map.entry("MallTabButtonImage", Set.of("normal", "pushed")),
+            Map.entry("YYCommon/CommonBG", Set.of("frame")),
+            Map.entry("YYCommon/CommonYellowBG", Set.of("frame")),
+            Map.entry("YYCommon/CraftPanel", Set.of("frame")),
+            Map.entry("YYCommon/PopTipBg", Set.of("frame")),
+            Map.entry("YYCommon/MallInfoPanel", Set.of("frame")),
+            Map.entry("YYCommon/MallSkinItemBg", Set.of("frame")),
+            Map.entry("YYCommon/InvBg", Set.of("normal", "pushed"))
     );
     private Map<String, Map<String, Slices>> frames = Map.of();
     private int revision;
